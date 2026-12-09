@@ -1,0 +1,116 @@
+name: Release
+
+# On a version tag (v*): take the @champion model from the MLflow registry, prove it is the frozen file, build and check
+# the image, push it to ghcr.io, roll the Azure Container App to it, and fail unless the live URL serves that model.
+#
+# Needs: the DATABRICKS_HOST and DATABRICKS_TOKEN secrets, the AZURE_CLIENT_ID, AZURE_TENANT_ID and AZURE_SUBSCRIPTION_ID
+# variables, and the GitHub environment "production" (deployments only from v* tags). Azure is reached with OIDC
+# (a federated credential on an Entra app registration): there is no Azure secret anywhere.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+env:
+  IMAGE: ghcr.io/dbechrakis/missed-connection-pricing
+  MODEL_NAME: ${{ vars.MODEL_NAME || 'workspace.models.missed_connection_pmiss' }}
+  RESOURCE_GROUP: hotel-api-rg
+  APP_NAME: missed-connection-api
+  LIVE_URL: https://missed-connection-api.orangepond-baf85580.germanywestcentral.azurecontainerapps.io
+
+jobs:
+  image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      packages: write
+    outputs:
+      model_version: ${{ steps.model.outputs.version }}
+      model_sha256: ${{ steps.model.outputs.sha256 }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Download @champion from the registry and check it is the frozen model
+        env:
+          DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
+          DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN }}
+          MLFLOW_TRACKING_URI: databricks
+          MLFLOW_REGISTRY_URI: databricks-uc
+        run: |
+          pip install -r requirements-registry.txt
+          python scripts/fetch_champion.py --name "$MODEL_NAME"
+      - name: Read the model version
+        id: model
+        run: |
+          echo "version=$(python -c "import json; print(json.load(open('serving/model_version.json'))['version'])")" >> "$GITHUB_OUTPUT"
+          echo "sha256=$(python -c "import json; print(json.load(open('serving/model_version.json'))['artifact_sha256'])")" >> "$GITHUB_OUTPUT"
+      - name: Build the image, labelled with the release and the model version
+        run: |
+          docker build -t "$IMAGE:$GITHUB_REF_NAME" -t "$IMAGE:latest" \
+            --label org.opencontainers.image.source="https://github.com/$GITHUB_REPOSITORY" \
+            --label org.opencontainers.image.version="$GITHUB_REF_NAME" \
+            --label org.opencontainers.image.revision="$GITHUB_SHA" \
+            --label model.registry.name="$MODEL_NAME" \
+            --label model.registry.version="${{ steps.model.outputs.version }}" \
+            --label model.sha256="${{ steps.model.outputs.sha256 }}" .
+      - name: Run it read-only as a non-root user and compare its answers with the code's
+        run: |
+          docker run -d --name api -p 8000:8000 --read-only --tmpfs /tmp "$IMAGE:$GITHUB_REF_NAME"
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:8000/health && break; sleep 1; done
+          test "$(docker inspect --format '{{.Config.User}}' api)" = "api"
+          pip install -r requirements-api.txt
+          PYTHONPATH=src python scripts/check_container.py http://127.0.0.1:8000
+      - name: Push to ghcr.io
+        run: |
+          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+          docker push "$IMAGE:$GITHUB_REF_NAME"
+          docker push "$IMAGE:latest"
+      - name: Container logs on failure
+        if: failure()
+        run: docker logs api || true
+
+  deploy:
+    needs: image
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: production
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: azure/login@a641126d1b8aa4d1fa005f4f92df94a3a4c4c906 # v3.1.0
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - name: Roll the container app to the release image
+        run: |
+          az config set extension.use_dynamic_install=yes_without_prompt
+          az containerapp update --name "$APP_NAME" --resource-group "$RESOURCE_GROUP" \
+            --image "$IMAGE:$GITHUB_REF_NAME" -o none
+      - name: Smoke test the live URL
+        env:
+          WANT_SHA: ${{ needs.image.outputs.model_sha256 }}
+          WANT_VERSION: ${{ needs.image.outputs.model_version }}
+        run: |
+          # the new revision takes a little while to replace the old one, and a cold start adds a few seconds
+          for i in $(seq 1 30); do
+            body=$(curl -s --max-time 60 "$LIVE_URL/health" || true)
+            echo "$body"
+            if python3 -c "import json, os, sys; h = json.loads(sys.argv[1]); sys.exit(0 if h.get('model_sha256') == os.environ['WANT_SHA'] and h.get('model_version') == os.environ['WANT_VERSION'] else 1)" "$body" 2>/dev/null; then
+              curl -sf "$LIVE_URL/v2/quote-live?hub=ORD&airline=UA&connection_minutes=75" | python3 -c "import json, sys; q = json.load(sys.stdin); assert 0 < q['p_miss'] < 1 and q['model']['version'] == '$WANT_VERSION', q; print(q['price'], q['model'])"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "the live URL does not serve model $WANT_SHA version $WANT_VERSION"
+          exit 1

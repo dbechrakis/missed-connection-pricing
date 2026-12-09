@@ -21,3 +21,6 @@ models/*
 !models/v6_season.json
 .venv-bayes/
 !models/v7_hub_season.json
+.venv-registry/
+serving/model_version.json
+mlruns/
