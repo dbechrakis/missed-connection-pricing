@@ -1,0 +1,40 @@
+name: Image
+
+# Build the API image, run the same container checks as CI, and publish it to the GitHub Container Registry.
+# Run by hand (Actions > Image > Run workflow). It needs no secret: GITHUB_TOKEN may write this repository's packages.
+# The release workflow (on a v* tag) does the same and also deploys to Azure.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+env:
+  IMAGE: ghcr.io/dbechrakis/missed-connection-pricing
+
+jobs:
+  image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build the API image
+        run: docker build -t "$IMAGE:sha-${GITHUB_SHA::12}" -t "$IMAGE:latest" .
+      - name: Run it read-only as a non-root user and compare its answers with the code's
+        run: |
+          docker run -d --name api -p 8000:8000 --read-only --tmpfs /tmp "$IMAGE:latest"
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:8000/health && break; sleep 1; done
+          test "$(docker inspect --format '{{.Config.User}}' api)" = "api"
+          pip install -r requirements-api.txt
+          PYTHONPATH=src python scripts/check_container.py http://127.0.0.1:8000
+      - name: Push to ghcr.io
+        run: |
+          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+          docker push "$IMAGE:sha-${GITHUB_SHA::12}"
+          docker push "$IMAGE:latest"
+      - name: Container logs on failure
+        if: failure()
+        run: docker logs api
