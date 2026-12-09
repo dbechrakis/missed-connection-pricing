@@ -1,0 +1,53 @@
+# Interview notes: the model in production
+
+These notes explain how the pricing model went from a frozen file to a live endpoint in the cloud. Each phase says what was built, why, what was rejected, and the questions an interviewer is likely to ask. The research itself is in the README and VALIDATION.md and is not repeated here.
+
+## Phase 1: the live model API
+
+### What was built
+
+- `GET /v2/quote-live` in `src/mcp/api.py`. It takes a hub, an optional airline, the scheduled connection time in minutes and what happens if the connection is missed (`typical`, `same` day or `next` day). It returns the probability of a miss, the expected claim cost, the price, the decision and the model that produced them.
+- `src/mcp/live.py` does the work. For each request it runs `predict_proba` on the frozen v1 model (`models/pmiss.joblib`), then applies the same isotonic calibration, probability floor, costs, target loss ratio and price cap as the price table.
+- `serving/v1_reference.npz` holds 400 real development connections for each cell of the price table. `scripts/build_reference.py` built it once from the training data.
+- Every request writes one JSON line to stdout with the path, the status and the latency. The uvicorn access log is off because it records client addresses.
+- `GET /health` now also reports the SHA-256 of the served model, so a deployment can be checked from outside.
+- `deploy/azure/setup.sh` creates the container app on Azure Container Apps. `.github/workflows/image.yml` builds the image, runs the container checks and pushes it to ghcr.io.
+
+### Why the endpoint scores 400 connections and not one
+
+The model has nine inputs: hub, airline, connection time, the hour the outbound flight leaves, the weekday, the hour the inbound flight lands, and three numbers that describe how late the inbound route ran in 2024. A request names only the first three. The other six differ from one connection to the next, and the price table is a passenger-weighted average over all of them.
+
+So the endpoint keeps a sample of real connections from the same hub, airline and 15-minute bucket, gives each one the requested connection time, scores all of them with the model, and averages the prices. The sample was drawn with probability proportional to passenger weight, after sorting by risk, so it spreads over the whole range of risk in the cell.
+
+This is an honest live prediction: the model runs on every request and the answer changes minute by minute inside a bucket. It is still a price for a typical connection in that cell, not for one named itinerary, and the response says so in its caveats.
+
+The v1 model has no month feature. The endpoint therefore takes no month, rather than accept a parameter that changes nothing.
+
+### How we know it agrees with the table
+
+`tests/test_live.py` scores every cell of the table with each reference connection at its own scheduled time. That is what the table measures, so the two must agree. The test allows 0.001 on the probability of a miss, 2% on the price and 0.04 on the share of connections within the price cap. The remaining difference is the sampling error of 400 connections against the full cell. The decision may differ only where the table's share sits that close to the offer or refuse threshold.
+
+At a specific minute the live price moves away from the bucket's average. That is the point of a live model. The table cannot show it.
+
+The container check in CI (`scripts/check_container.py`) compares the running container's answers with the code's, for the original 750 table quotes and for the live endpoint, and checks the reported model hash.
+
+### Choices and the alternatives rejected
+
+| Choice | Rejected alternative | Why |
+| --- | --- | --- |
+| Score a fixed sample of real connections per cell | Ask the caller for all nine inputs | A traveller or a booking page does not know the inbound route's delay history. The sample keeps the request simple and the answer comparable with the table. |
+| Score a fixed sample of real connections per cell | Score one "average" connection | The probability at the average inputs is not the average probability. The table would not be reproduced. |
+| 400 connections per cell | Every connection in the cell | Some cells hold more than a hundred thousand connections. That is too slow on a quarter of a CPU and too large for the image. 400 keep the error inside the tolerances above. |
+| Model and sample baked into the image | Download the model from the registry at start-up | No network call at runtime, nothing to fail on a cold start, and the image hash fixes what is served. |
+| numpy matrix into the model | pandas DataFrame | pandas would add a large dependency to the image for one call. The columns and their order are the same, and the agreement test proves the numbers are. |
+| JSON log line per request, no access log | uvicorn's access log | The access log writes the client's IP address. The JSON line holds path, status and latency only. |
+| One uvicorn worker, at most one replica | Several workers | The service holds no shared state, and one process stays well inside 0.5 GiB. |
+| No month input | Accept a month and ignore it | A parameter that changes nothing would mislead the caller. |
+
+### Questions an interviewer might ask
+
+1. **Is this really a live model, or a table lookup with extra steps?** The model's `predict_proba` runs on every request, on 400 feature rows built for that request. Change the connection time by one minute and the answer changes. What is fixed is the set of connections the price is averaged over, because the request does not name one itinerary.
+2. **Why do the live answers not match the table exactly?** The table averages over every connection in a cell. The endpoint averages over a sample of 400. The test bounds the gap for every cell. At a specific minute the live answer differs further, by design, because the table only knows the bucket.
+3. **How do you know the model in the container is the model you validated?** The model file's SHA-256 is recorded in VALIDATION.md. `/health` and `/model` report the hash of the file the container loaded, and the CI container check fails if they differ.
+4. **What would you change to price one real itinerary?** Take the flight numbers, look up the outbound hour, the weekday and the inbound route's history from a schedule, and score that single row. That needs a schedule source at request time, which this project does not have.
+5. **How fast is it?** Each request scores 400 rows with a gradient-boosted model on a quarter of a CPU. The latency is logged per request. [TBD: the median and 95th percentile measured on Azure from those log lines.]
