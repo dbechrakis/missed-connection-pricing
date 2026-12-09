@@ -1,0 +1,6 @@
+# Only for scripts/register_model.py and scripts/fetch_champion.py (and the registry CI job). Kept apart from
+# requirements.lock, so the frozen-model environment stays exactly as it was.
+mlflow-skinny==3.18.1
+databricks-sdk==0.174.0
+numpy==2.5.4
+pandas==3.1.1
