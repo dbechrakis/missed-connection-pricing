@@ -1,0 +1,30 @@
+name: Register model
+
+# Run by hand (Actions > Register model > Run workflow) once the Databricks secrets exist. It logs the frozen v1 model to
+# the Unity Catalog registry and points @champion at it (scripts/register_model.py). Re-running it is safe: the same file
+# is never registered twice. Nothing is retrained.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  register:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Register models/pmiss.joblib and set @champion
+        env:
+          DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
+          DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN }}
+          MLFLOW_TRACKING_URI: databricks
+          MLFLOW_REGISTRY_URI: databricks-uc
+          MODEL_NAME: ${{ vars.MODEL_NAME || 'workspace.models.missed_connection_pmiss' }}
+        run: |
+          pip install -r requirements-registry.txt
+          python scripts/register_model.py --name "$MODEL_NAME"
