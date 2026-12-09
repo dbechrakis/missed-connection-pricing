@@ -59,3 +59,38 @@ The app is `missed-connection-api` in the resource group `hotel-api-rg`, inside 
 The Container Apps free grant is per subscription, so the two apps share it. At 0.25 vCPU and 0.5 GiB it covers about 200 hours of running time a month for both together, and an app with zero minimum replicas runs only while it serves requests. The image is public on ghcr.io, which is free, so Azure pulls it with no registry credentials. The cost is checked in Azure Cost Management, under Cost analysis for the subscription, and a budget alert warns at the first spend.
 
 The first push to ghcr.io was refused with a bare `denied` before any layer uploaded. The same workflow passed when it was run again, with no change, so it was a transient registry error and not a permission problem. The useful lesson is to read the step that failed before changing settings.
+
+## Phase 2: the registry and continuous delivery
+
+### What was built
+
+- `scripts/register_model.py` logs the frozen `models/pmiss.joblib` to an MLflow registry, byte for byte, with its SHA-256, the training window, the feature list and the published validation numbers. It registers it as `<catalog>.<schema>.missed_connection_pmiss` and points the alias `@champion` at it. Running it twice does not create a second version of the same file. The Register model workflow runs it with the Databricks secrets, so the token never sits on a laptop.
+- `scripts/fetch_champion.py` downloads `@champion` and refuses to continue unless its hash equals the frozen file. It records the registry version in `serving/model_version.json`, which the image carries and every quote reports.
+- `.github/workflows/release.yml` runs on a `v*` tag: registry check, image build, container checks, push to ghcr.io, deploy to Azure through OIDC, live smoke test. [`docs/architecture-cloud.md`](architecture-cloud.md) draws it.
+- `deploy/azure/setup-oidc.sh` creates the Entra app registration, its federated credentials and the role assignment.
+- Tests: `tests/test_registry.py` runs the whole registry round trip against a local MLflow store in its own CI job. `tests/test_release.py` checks the workflow and the setup script keep their guarantees.
+
+### Choices and the alternatives rejected
+
+| Choice | Rejected alternative | Why |
+| --- | --- | --- |
+| Register the frozen file as it is | Retrain and register the new fit | The model's value is that it was frozen before its tests. A retrained model would have no pre-registered result behind it. |
+| Check the hash at release time | Trust the alias | An alias can be moved by anyone with registry access. The hash ties the deployed file to the one VALIDATION.md records. |
+| Bake the model into the image | Load it from the registry at start-up | No registry token in Azure, no network call on a cold start, and the image alone says what is served. |
+| MLflow kept out of `requirements.lock` | One environment for everything | The frozen models must load under the exact locked versions. MLflow brings its own dependencies, so it lives in `requirements-registry.txt` and its own CI job. |
+| OIDC with a federated credential | A client secret in GitHub | Nothing to leak or rotate. The token lives for minutes and works only for this repository's production environment. |
+| Subject on the `production` environment | Subjects on tag refs | Entra subjects allow no wildcards, so `refs/tags/v*` would need one credential per tag. The environment accepts only `v*` tags and gives one fixed subject. |
+| Contributor on the container app only | Contributor on the resource group | The hotel API shares the resource group. This identity has no reason to touch it. |
+| Release on a tag | Deploy every merge to main | A release is a decision. Most merges here change documents and research code, not the served model. |
+
+### How the deploy path was tested before the registry existed
+
+The OIDC login and the role scope were the risky parts. So they were tested on their own first. A throwaway tag ran a temporary workflow in the `production` environment that signed in through OIDC and ran `az containerapp update`. It passed with the role on the container app alone, and the tag was then deleted. The temporary workflow was never merged.
+
+### Questions an interviewer might ask
+
+1. **Why use a registry for a model you never retrain?** It gives one named place that says which model is the champion, with its lineage and validation numbers, and a release reads it instead of a path in the repository. When a retrained model comes, it becomes a new version and the alias moves after review. The release workflow does not change.
+2. **What stops someone from deploying a different model?** Two checks. The release fails unless the champion's hash equals the frozen file. The smoke test fails unless the live `/health` reports that hash and version.
+3. **How does GitHub get into Azure without a password?** GitHub signs a short-lived token that names the repository and the environment. Entra checks the signature and the subject against the federated credential, then issues an Azure token for the app registration. Nothing long-lived is stored.
+4. **What did the OIDC setup teach you?** That GitHub's subject now names the owner and the repository by numeric ID as well as by name. The hotel API's first deploy failed on that. Here both forms are registered, and the environment avoids the wildcard problem of tags.
+5. **What does it cost?** Nothing. The registry runs on Databricks Free Edition. The image is public on ghcr.io. The API runs inside the Container Apps free grant that it shares with the hotel API, and it scales to zero. GitHub Actions is free for a public repository. A budget alert would catch the first spend, and Cost analysis in the Azure portal shows it.
