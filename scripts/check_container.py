@@ -4,7 +4,8 @@
 
 Queries every hub x airline (and all airlines) x several connection times x the three next-flight cases, compares each
 JSON answer with mcp.service directly, checks invalid input is refused, and checks /model's SHA-256 values are the
-ones frozen in VALIDATION.md. Exits 1 on any difference. Standard library only.
+ones frozen in VALIDATION.md. The live endpoint (/v2/quote-live) is compared with mcp.live over the same grid. Exits 1 on
+any difference. Needs the serving dependencies (requirements-api.txt) for mcp.live.
 """
 from __future__ import annotations
 
@@ -15,6 +16,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
+from mcp.live import LiveQuoteService
 from mcp.service import PriceService
 from mcp.service_gap import MCT_OPTIONS, GapCoverService
 
@@ -60,6 +62,24 @@ def main(base: str) -> int:
         status, _ = get(base, "/gap-quote", **bad)
         if status != 422:
             errors.append(f"{bad} should be refused with 422, got {status}")
+    live = LiveQuoteService(svc)
+    for hub in svc.hubs:
+        for airline in [None, *svc.carriers[hub]]:
+            for minutes in (45, 90, 225):
+                for nxt in ("typical", "next"):
+                    params = {"hub": hub, "connection_minutes": minutes, "next_flight": nxt, **({"airline": airline} if airline else {})}
+                    status, body = get(base, "/v2/quote-live", **params)
+                    want = json.loads(json.dumps(live.quote(hub, minutes, airline, nxt)))
+                    checked += 1
+                    if status != 200 or body != want:
+                        errors.append(f"live {params}: status {status}, differs from the core")
+    for bad in ({"hub": "ORD", "connection_minutes": 30}, {"hub": "XXX", "connection_minutes": 60}):
+        status, _ = get(base, "/v2/quote-live", **bad)
+        if status != 422:
+            errors.append(f"live {bad} should be refused with 422, got {status}")
+    status, health = get(base, "/health")
+    if health.get("model_sha256") != live.model_info["artifact_sha256"]:
+        errors.append(f"/health reports model {health.get('model_sha256')}, expected {live.model_info['artifact_sha256']}")
     status, model = get(base, "/model")
     validation = (ROOT / "VALIDATION.md").read_text(encoding="utf-8")
     for name, h in model.get("artefact_sha256", {}).items():
