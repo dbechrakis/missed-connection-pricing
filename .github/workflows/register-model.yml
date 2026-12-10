@@ -24,35 +24,30 @@ jobs:
           DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN }}
         run: |
           python - <<'PY'
-          import os, sys, urllib.request, urllib.error
-          host, token = os.environ["DATABRICKS_HOST"], os.environ["DATABRICKS_TOKEN"]
-          print("host:", host.strip().rstrip("/"), "| host has spaces or newlines:", host != host.strip())
-          print("token length:", len(token), "| starts with dapi:", token.strip().startswith("dapi"),
-                "| has spaces or newlines:", token != token.strip())
-          req = urllib.request.Request(host.strip().rstrip("/") + "/api/2.0/preview/scim/v2/Me",
-                                       headers={"Authorization": "Bearer " + token.strip()})
-          try:
-              with urllib.request.urlopen(req, timeout=30) as r:
-                  print("token accepted by the workspace:", r.status)
-          except urllib.error.HTTPError as e:
-              print("token refused by the workspace:", e.code, e.read()[:300].decode(errors="replace"))
-              sys.exit(1)
-          t = token.strip()
-          print("token is hex only:", all(c in "0123456789abcdef" for c in t),
-                "| known prefix:", next((p for p in ("dapi", "dose", "dkea", "eyJ") if t.startswith(p)), "none"))
-          for path in ("/api/2.1/unity-catalog/catalogs",
-                       "/api/2.1/unity-catalog/schemas?catalog_name=workspace",
-                       "/api/2.1/unity-catalog/models?catalog_name=workspace&schema_name=models",
-                       "/api/2.0/mlflow/experiments/search?max_results=1",
-                       "/api/2.0/mlflow/unity-catalog/registered-models/search?max_results=1"):
-              req = urllib.request.Request(host.strip().rstrip("/") + path, headers={"Authorization": "Bearer " + t})
+          import json, os, sys, urllib.parse, urllib.request, urllib.error
+          raw, token = os.environ["DATABRICKS_HOST"].strip(), os.environ["DATABRICKS_TOKEN"].strip()
+          u = urllib.parse.urlparse(raw if "://" in raw else "https://" + raw)
+          host = f"https://{u.netloc}"
+          print("host has a path or query after the domain (ignored here, the SDK ignores it too):", bool(u.path.strip("/") or u.query))
+          print("token length:", len(token), "| starts with dapi:", token.startswith("dapi"))
+
+          def call(path):
+              req = urllib.request.Request(host + path, headers={"Authorization": "Bearer " + token})
               try:
                   with urllib.request.urlopen(req, timeout=30) as r:
-                      body = r.read().decode(errors="replace")
-                      names = __import__("re").findall(r'"(?:full_)?name"\s*:\s*"([^"]+)"', body)
-                      print(path, "->", r.status, sorted(set(names))[:20], "body:", body[:160])
+                      return r.status, json.loads(r.read())
               except urllib.error.HTTPError as e:
-                  print(path, "->", e.code, e.read()[:300].decode(errors="replace"))
+                  return e.code, e.read()[:200].decode(errors="replace")
+
+          code, me = call("/api/2.0/preview/scim/v2/Me")
+          if code != 200:
+              print("The workspace refuses this token:", code, me)
+              print("Create a new personal access token and paste its value (it starts with dapi), not its ID.")
+              sys.exit(1)
+          print("token accepted")
+          code, schema = call("/api/2.1/unity-catalog/schemas/workspace.models")
+          print("schema workspace.models:", "found" if code == 200 else f"missing ({code})")
+          sys.exit(0 if code == 200 else 1)
           PY
       - name: Register models/pmiss.joblib and set @champion
         env:
