@@ -18,6 +18,26 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Check the Databricks credentials (prints no secret)
+        env:
+          DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
+          DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN }}
+        run: |
+          python - <<'PY'
+          import os, sys, urllib.request, urllib.error
+          host, token = os.environ["DATABRICKS_HOST"], os.environ["DATABRICKS_TOKEN"]
+          print("host:", host.strip().rstrip("/"), "| host has spaces or newlines:", host != host.strip())
+          print("token length:", len(token), "| starts with dapi:", token.strip().startswith("dapi"),
+                "| has spaces or newlines:", token != token.strip())
+          req = urllib.request.Request(host.strip().rstrip("/") + "/api/2.0/preview/scim/v2/Me",
+                                       headers={"Authorization": "Bearer " + token.strip()})
+          try:
+              with urllib.request.urlopen(req, timeout=30) as r:
+                  print("token accepted by the workspace:", r.status)
+          except urllib.error.HTTPError as e:
+              print("token refused by the workspace:", e.code, e.read()[:300].decode(errors="replace"))
+              sys.exit(1)
+          PY
       - name: Register models/pmiss.joblib and set @champion
         env:
           DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
