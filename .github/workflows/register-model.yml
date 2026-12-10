@@ -42,13 +42,15 @@ jobs:
                 "| known prefix:", next((p for p in ("dapi", "dose", "dkea", "eyJ") if t.startswith(p)), "none"))
           for path in ("/api/2.1/unity-catalog/catalogs",
                        "/api/2.1/unity-catalog/schemas?catalog_name=workspace",
-                       "/api/2.1/unity-catalog/models?catalog_name=workspace&schema_name=models"):
+                       "/api/2.1/unity-catalog/models?catalog_name=workspace&schema_name=models",
+                       "/api/2.0/mlflow/experiments/search?max_results=1",
+                       "/api/2.0/mlflow/unity-catalog/registered-models/search?max_results=1"):
               req = urllib.request.Request(host.strip().rstrip("/") + path, headers={"Authorization": "Bearer " + t})
               try:
                   with urllib.request.urlopen(req, timeout=30) as r:
                       body = r.read().decode(errors="replace")
-                      names = __import__("re").findall(r'"full_name":"([^"]+)"', body) or __import__("re").findall(r'"name":"([^"]+)"', body)
-                      print(path, "->", r.status, names[:20])
+                      names = __import__("re").findall(r'"(?:full_)?name"\s*:\s*"([^"]+)"', body)
+                      print(path, "->", r.status, sorted(set(names))[:20])
               except urllib.error.HTTPError as e:
                   print(path, "->", e.code, e.read()[:300].decode(errors="replace"))
           PY
