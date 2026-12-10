@@ -50,7 +50,7 @@ jobs:
                   with urllib.request.urlopen(req, timeout=30) as r:
                       body = r.read().decode(errors="replace")
                       names = __import__("re").findall(r'"(?:full_)?name"\s*:\s*"([^"]+)"', body)
-                      print(path, "->", r.status, sorted(set(names))[:20])
+                      print(path, "->", r.status, sorted(set(names))[:20], "body:", body[:160])
               except urllib.error.HTTPError as e:
                   print(path, "->", e.code, e.read()[:300].decode(errors="replace"))
           PY
