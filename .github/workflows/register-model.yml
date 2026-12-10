@@ -18,6 +18,37 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Check the Databricks credentials (prints no secret)
+        env:
+          DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
+          DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN }}
+        run: |
+          python - <<'PY'
+          import json, os, sys, urllib.parse, urllib.request, urllib.error
+          raw, token = os.environ["DATABRICKS_HOST"].strip(), os.environ["DATABRICKS_TOKEN"].strip()
+          u = urllib.parse.urlparse(raw if "://" in raw else "https://" + raw)
+          host = f"https://{u.netloc}"
+          print("host has a path or query after the domain (ignored here, the SDK ignores it too):", bool(u.path.strip("/") or u.query))
+          print("token length:", len(token), "| starts with dapi:", token.startswith("dapi"))
+
+          def call(path):
+              req = urllib.request.Request(host + path, headers={"Authorization": "Bearer " + token})
+              try:
+                  with urllib.request.urlopen(req, timeout=30) as r:
+                      return r.status, json.loads(r.read())
+              except urllib.error.HTTPError as e:
+                  return e.code, e.read()[:200].decode(errors="replace")
+
+          code, me = call("/api/2.0/preview/scim/v2/Me")
+          if code != 200:
+              print("The workspace refuses this token:", code, me)
+              print("Create a new personal access token and paste its value (it starts with dapi), not its ID.")
+              sys.exit(1)
+          print("token accepted")
+          code, schema = call("/api/2.1/unity-catalog/schemas/workspace.models")
+          print("schema workspace.models:", "found" if code == 200 else f"missing ({code})")
+          sys.exit(0 if code == 200 else 1)
+          PY
       - name: Register models/pmiss.joblib and set @champion
         env:
           DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
