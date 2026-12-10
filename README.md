@@ -21,8 +21,8 @@
 **Production.** The model runs live at [missed-connection-api.orangepond-baf85580.germanywestcentral.azurecontainerapps.io](https://missed-connection-api.orangepond-baf85580.germanywestcentral.azurecontainerapps.io/docs). The first call after an idle spell takes a few seconds to start.
 `curl "https://missed-connection-api.orangepond-baf85580.germanywestcentral.azurecontainerapps.io/v2/quote-live?hub=ORD&airline=UA&connection_minutes=75"`
 - **Serving:** FastAPI in a non-root, read-only container on Azure Container Apps, scale 0 to 1. Each request runs the frozen v1 model's `predict_proba` ([how and why](docs/INTERVIEW_NOTES.md)).
-- **Registry:** [TBD] MLflow on Databricks Free Edition, alias `@champion`. Phase 2 adds it.
-- **CD:** [TBD] a `v*` tag deploys through GitHub Actions with OIDC and a smoke test. Phase 2 adds it. Today the image comes from the manual Image workflow.
+- **Registry:** MLflow in Unity Catalog on Databricks Free Edition, model `workspace.models.missed_connection_pmiss`, alias `@champion`. The registered file is the frozen one, byte for byte, and `/health` reports its hash and registry version.
+- **CD:** a `v*` tag runs [`release.yml`](.github/workflows/release.yml). It fetches `@champion` and refuses a file whose hash differs, builds and checks the image, pushes it to ghcr.io, deploys through OIDC with no stored Azure key, and ends with a live smoke test ([diagram](docs/architecture-cloud.md)).
 - **Cost:** €0. The app stays inside the Container Apps free monthly grant and scales to zero. It is checked in Azure Cost Management, under Cost analysis for the subscription, with a budget alert.
 
 How much should an online travel agency charge to protect a connection, and on which connections should it not offer protection at all? This repository answers with a price table by hub, airline and connection time, and an offer rule, built only from public data, with a validation designed so the answer cannot be flattered.
