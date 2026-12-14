@@ -8,7 +8,7 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-README = (ROOT / "README.md").read_text(encoding="utf-8")
+README = (ROOT / "README.md").read_text(encoding="utf-8") + (ROOT / "DETAILS.md").read_text(encoding="utf-8")
 
 
 def test_every_python_m_command_in_the_readme_is_a_real_runnable_module():
@@ -205,7 +205,7 @@ def test_audit_numbers_in_validation_memo_brief_readme_and_demo_match_the_result
     sold, every = roll["sold_within_cap"], roll["all_overnight_risk"]
     m = {k: v["all"]["realized_over_target"] for k, v in a["mct"].items()}
     bm = {k: v["all_buffer"]["realized_over_target"] for k, v in a["mct"].items()}
-    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    readme = (ROOT / "README.md").read_text(encoding="utf-8") + (ROOT / "DETAILS.md").read_text(encoding="utf-8")
     val = (ROOT / "VALIDATION.md").read_text(encoding="utf-8")
     memo = (ROOT / "docs" / "decision-memo.md").read_text(encoding="utf-8")
     brief = (ROOT / "docs" / "product-brief.md").read_text(encoding="utf-8")
@@ -259,7 +259,7 @@ def test_5h_5i_5j_numbers_match_the_results():
 
 def test_readme_limits_table_has_every_limit_with_a_status_and_the_counts_are_right():
     import re
-    text = (ROOT / "README.md").read_text(encoding="utf-8")
+    text = (ROOT / "README.md").read_text(encoding="utf-8") + (ROOT / "DETAILS.md").read_text(encoding="utf-8")
     sec = text[text.index("## What this does **not** show"):text.index("## How it was validated")]
     rows = re.findall(r"^\| (\d+) \| (.+?) \| \*\*(Closed|Reduced|Open)\*\* \|", sec, flags=re.M)
     assert [int(r[0]) for r in rows] == list(range(1, 15))
@@ -281,7 +281,7 @@ def test_the_first_read_of_the_v3_test_is_fixed_in_advance_and_documented_in_the
         text = (ROOT / rel).read_text(encoding="utf-8")
         assert "before any of the data exists" in text and "November" in text, rel
     assert "python -m mcp.holdout_v3 9 10 11" in (ROOT / "VALIDATION.md").read_text(encoding="utf-8")
-    assert "python -m mcp.holdout_v3 9 10 11" in (ROOT / "README.md").read_text(encoding="utf-8")
+    assert "python -m mcp.holdout_v3 9 10 11" in (ROOT / "README.md").read_text(encoding="utf-8") + (ROOT / "DETAILS.md").read_text(encoding="utf-8")
 
 
 # ---- the v4 pre-registration ----------------------------------------------------------------------------------

@@ -235,5 +235,5 @@ def test_part_7i_quotes_the_numbers_in_the_results_file_and_the_pre_registered_a
         yr = [l for l in part.splitlines() if l.startswith(f"| {arm} | ") and "%" not in l][0]
         assert [c.strip() for c in yr.strip("|").split("|")][1:] == [f"{d[arm]['sold_over_all_by_year'][y]:.2f}" for y in ("2019", "2020", "2021", "2022", "2023")], yr
     assert d["C"]["pooled_ratio_sold"] > 1.0 > d["A"]["pooled_ratio_sold"] and all(d[a]["weeks_above_100_sold"] >= 41 for a in "BCD")
-    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    readme = (ROOT / "README.md").read_text(encoding="utf-8") + (ROOT / "DETAILS.md").read_text(encoding="utf-8")
     assert "VALIDATION.md` 7I" in readme and "winner's curse looks like a young model's problem" not in readme
