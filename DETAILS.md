@@ -22,7 +22,7 @@
 
 **Production.** The model runs live at [missed-connection-api.orangepond-baf85580.germanywestcentral.azurecontainerapps.io](https://missed-connection-api.orangepond-baf85580.germanywestcentral.azurecontainerapps.io/docs). The first call after an idle spell takes a few seconds to start.
 `curl "https://missed-connection-api.orangepond-baf85580.germanywestcentral.azurecontainerapps.io/v2/quote-live?hub=ORD&airline=UA&connection_minutes=75"`
-- **Serving:** FastAPI in a non-root, read-only container on Azure Container Apps, scale 0 to 1. Each request runs the frozen v1 model's `predict_proba` ([how and why](docs/INTERVIEW_NOTES.md)).
+- **Serving:** FastAPI in a non-root, read-only container on Azure Container Apps, scale 0 to 1. Each request runs the frozen v1 model's `predict_proba`.
 - **Registry:** MLflow in Unity Catalog on Databricks Free Edition, model `workspace.models.missed_connection_pmiss`, alias `@champion`. The registered file is the frozen one, byte for byte, and `/health` reports its hash and registry version.
 - **CD:** a `v*` tag runs [`release.yml`](.github/workflows/release.yml). It fetches `@champion` and refuses a file whose hash differs, builds and checks the image, pushes it to ghcr.io, deploys through OIDC with no stored Azure key, and ends with a live smoke test ([diagram](docs/architecture-cloud.md)).
 - **Cost:** €0. The app stays inside the Container Apps free monthly grant and scales to zero. It is checked in Azure Cost Management, under Cost analysis for the subscription, with a budget alert.

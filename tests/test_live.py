@@ -105,10 +105,3 @@ def test_each_request_logs_one_json_line_with_latency_and_no_query_string():
     line = json.loads(stream.getvalue().strip().splitlines()[-1])
     assert line["path"] == "/v2/quote-live" and line["status"] == 200 and line["latency_ms"] >= 0
     assert set(line) == {"event", "method", "path", "status", "latency_ms"} and "DEN" not in stream.getvalue()
-
-
-def test_the_interview_notes_quote_the_tolerances_this_test_uses():
-    from pathlib import Path
-    notes = (Path(__file__).resolve().parents[1] / "docs" / "INTERVIEW_NOTES.md").read_text(encoding="utf-8")
-    assert f"{TOL_P} on the probability" in notes and f"{TOL_PRICE:.0%} on the price" in notes
-    assert f"{TOL_SHARE} on the share" in notes and f"{live.k} real development connections" in notes
