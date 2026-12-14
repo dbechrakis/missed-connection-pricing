@@ -1,6 +1,6 @@
 """The technical price of a cover whose claims move together: expected claims, a stop-loss, a capital margin and expenses.
 
-Season 2, WP5 (docs/season2-plan.md). Everything is per unit of expected claims. A weekly series gives r_w, realized over
+Season 2, WP5. Everything is per unit of expected claims. A weekly series gives r_w, realized over
 expected claims of week w. A premium of pi per unit of expected claims gives a weekly loss ratio LR_w = r_w / pi.
 
     pi * (1 - expense) = retained loss ratio * pi + stop-loss cost * pi + capital margin * pi          (per unit expected claims, divided by pi)

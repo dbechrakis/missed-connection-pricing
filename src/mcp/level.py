@@ -1,6 +1,6 @@
 """A model of the claims level, so that a price can follow a level that moves.
 
-Season 2, WP1 (docs/season2-plan.md). Every repair so far treated the ratio of realized to expected claims as a constant
+Season 2, WP1. Every repair so far treated the ratio of realized to expected claims as a constant
 to be estimated late. Here the monthly log ratio z_t = log(claims / expected claims) is a series with a slowly moving
 level, and each candidate forecasts z for month t from the months that would be known when month t is priced.
 

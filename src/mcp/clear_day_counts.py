@@ -1,4 +1,4 @@
-"""Step 1 of the clear-day coding test of `docs/season3-plan.md` T6: counts only, no cause code read.
+"""Step 1 of the clear-day coding test of T6: counts only, no cause code read.
 
 A cancelled flight between two of the five hubs is on a clear window when no adverse ASOS hour and no FAA ground stop or ground
 delay program touched either end in the three hours either side of the scheduled departure (at the origin) and scheduled arrival

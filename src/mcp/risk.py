@@ -1,7 +1,7 @@
 """Risk arithmetic for a book whose claims move together: stop-loss cost, annual tails, capital margin, and the scores
 used to judge a predictive distribution. Pure numpy, no data access.
 
-Season 2 (docs/season2-plan.md, WP1). The functions here carry no result of their own. `mcp.level` uses the scores to
+Season 2, WP1. The functions here carry no result of their own. `mcp.level` uses the scores to
 judge level models, and a later package (WP5) feeds them the weekly series to price the weather risk.
 
 Conventions. A loss ratio is claims divided by premium. A weekly series is a pandas Series or an array of weekly loss
