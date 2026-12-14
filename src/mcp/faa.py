@@ -1,6 +1,6 @@
 """FAA ATCSCC advisories: every ground stop and ground delay program at the five hubs, as the FAA wrote them.
 
-Season 2, WP6 (docs/season2-plan.md). The gap cover pays when the BTS cause code is not the airline's, and the airline
+Season 2, WP6. The gap cover pays when the BTS cause code is not the airline's, and the airline
 writes that code. The FAA writes these advisories, in real time, with a stated impacting condition. This module reads the
 public advisories database (https://www.fly.faa.gov/adv/advAdvisoryForm), one list page per day and one detail page per
 ground stop or ground delay program at a hub, and keeps the parsed result in `data/external/faa/YYYY-MM.json`.
