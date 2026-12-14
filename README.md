@@ -8,9 +8,15 @@ This project answers with a price for every hub, airline and connection time. It
 
 [![Demo: chance of a miss, claim cost, price and the offer decision for one connection](docs/portfolio-overview.jpg)](https://dbechrakis.github.io/missed-connection-pricing/)
 
+## In plain words
+
+A traveller pays a small fee when booking. If they miss their connection, the agency pays for the hotel night or the new ticket. The fee has to be high enough to cover those claims, but low enough that people still buy it.
+
+The **loss ratio** is claims paid divided by fees collected. A target of 65% means that out of every 100 collected, 65 go back to travellers and 35 cover costs and profit. Below the target, the agency makes money. Above 100%, it pays out more than it takes in.
+
 ## The answer
 
-1. **Price each connection separately.** Prices frozen before the test ran a **60.5% loss ratio** against a 65% target on **37.1 million** unseen connections (January to August 2026). One flat price would have run **117%** if risky connections buy more.
+1. **Price each connection separately.** Prices frozen before the test ran a **60.5% loss ratio** against a 65% target, so slightly profitable as planned, on **37.1 million** unseen connections (January to August 2026). One flat price would have run **117%** if risky connections buy more.
 2. **Refuse where the price is too big a share of the fare.** At Denver, Charlotte, Dallas and Chicago, fewer than half of the connections under about an hour fit within a 10% price cap.
 3. **Cover the gap airlines leave.** Airlines already pay when the delay is their fault. **40.6% to 72.5%** of misses fall in a gap nobody covers, so the product worth building pays the hotel night in that gap.
 4. **Cap the exposure, because a price alone is not enough.** Sold as designed, the gap cover ran a 75% loss ratio over 26 backtest months. Weather hits whole weeks at once, and no price loading removes that.
