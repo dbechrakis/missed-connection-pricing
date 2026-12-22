@@ -18,7 +18,6 @@ import duckdb
 
 from mcp.causes import cause_sql
 from mcp.connections import ROOT, WEIGHTED
-from mcp.ingest import HUBS
 from mcp.variant import sfx
 
 CONNECTIONS = ROOT / "data" / "parquet" / sfx("connections") / "mct=45" / "*" / "*.parquet"
