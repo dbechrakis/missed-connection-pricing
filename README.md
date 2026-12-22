@@ -2,7 +2,7 @@
 
 **Should an online travel agency sell protection against a missed flight connection? At what price, and where should it refuse to sell?**
 
-This project answers with a price for every hub, airline and connection time. It is built from 8.1 million real US flights and served by a live API. It was then tested on months the model had never seen, with every prediction written down and tagged before its data existed.
+This project answers with a price for every hub, airline and connection time. It is built from 8.1 million real US flights and served by a live API. It was then tested on months the model had never seen, with every prediction and its pass rule written down before the result was read.
 
 **[Try the live demo](https://dbechrakis.github.io/missed-connection-pricing/)** · [Live API](https://missed-connection-api.orangepond-baf85580.germanywestcentral.azurecontainerapps.io/docs) · [One-page decision memo](docs/decision-memo.md) · [Scoreboard of predictions](SCOREBOARD.md)
 
@@ -23,7 +23,7 @@ The **loss ratio** is claims paid divided by fees collected. A target of 65% mea
 
 ## Why it is different
 
-- **Pre-registered, read once.** 61 predictions across thirteen documents, each with a pass rule fixed before the data was published. 16 are graded so far: 9 passed and 7 failed, and the failures are reported next to the passes in the [scoreboard](SCOREBOARD.md).
+- **Pre-registered, read once.** 62 predictions across fourteen documents, each with a pass rule fixed before the result was read. 17 are graded so far: 9 passed and 8 failed, and the failures are reported next to the passes in the [scoreboard](SCOREBOARD.md). Those 17 were read on data that was already public, so their order rests on my commit times. The stronger test is still to come: 40 predictions are on months that BTS had not published when they were written.
 - **It found its own weak spot.** An audit of the model's assumptions changed the product from "insure every miss" to "insure the gap airlines do not pay for".
 - **It is a working service.** Not a notebook.
 
