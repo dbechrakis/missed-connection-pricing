@@ -234,7 +234,7 @@ def render(status: dict) -> str:
     reported = sum(1 for e in status["expectations"] if e["status"] == "reported")
     return f"""# Scoreboard: every pre-registered prediction and how it turned out
 
-Each prediction was written, hashed and tagged **before** its data existed, so each is judged by the rule it was written with. Nothing here is edited by hand once a result is in: `python -m mcp.grade` grades from the result files with thresholds copied from the documents (`src/mcp/grade.py`), except E1 to E6, A1 to A3, B9, B10 and the sizes of F3, which their documents say are graded by hand.
+Each prediction was written with its pass rule **before its result was read**, and is judged by that rule. The graded ones were read on data that was already public, and their tags were added after the read, so that order rests on the author's commits. The pending ones, except C2, are on months that BTS had not published when they were written. Nothing here is edited by hand once a result is in: `python -m mcp.grade` grades from the result files with thresholds copied from the documents (`src/mcp/grade.py`), except E1 to E6, A1 to A3, B9, B10 and the sizes of F3, which their documents say are graded by hand.
 
 **{done} of {len(status['expectations'])} graded, {reported} reported without a prediction.** {status['when']}
 

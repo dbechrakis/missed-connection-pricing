@@ -1,7 +1,7 @@
 name: Tag the pre-registrations
 
-# Each pre-registration was pushed before its data existed. A tag marks the exact commit that added it, so anyone can
-# check the document against the commit's push time. The session that wrote v5 to v5.2 could push branches but not
+# A tag marks the exact commit that added a pre-registration, so anyone can check the document against the commit's push
+# time. The tag itself is created later and dates nothing. The session that wrote v5 to v5.2 could push branches but not
 # tags, so this job creates them with the repository's own token. It is safe to run again: an existing tag is left
 # alone, and a tag is only created if its commit really adds the named document.
 on:
@@ -25,7 +25,7 @@ jobs:
             if git rev-parse -q --verify "refs/tags/$tag" >/dev/null; then echo "$tag exists, left alone"; continue; fi
             git cat-file -e "$sha^{commit}" || { echo "$sha not found"; exit 1; }
             git diff-tree --no-commit-id --name-status -r "$sha" | grep -qx "A	$doc" || { echo "$sha does not add $doc"; exit 1; }
-            git tag -a "$tag" "$sha" -m "$doc, as pushed before its data existed"
+            git tag -a "$tag" "$sha" -m "$doc, at the commit that added it. Tag created afterwards"
             git push origin "refs/tags/$tag"
             echo "tagged $tag at $sha"
           done <<'EOF'
