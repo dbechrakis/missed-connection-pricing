@@ -28,7 +28,7 @@ from mcp.model import EPS, _codes
 from mcp.monitor import load_state
 from mcp.split import where
 from mcp.v3 import BUNDLE, LAG, STATE, WTP_CAPS, claim_cost, frame_sql, gsa_table, month_file, price
-from mcp.variant import MARKETING, VARIANT
+from mcp.variant import VARIANT
 
 RESULTS = ROOT / "results" / "holdout_v3_next.json"
 HUBS = ("ATL", "CLT", "DEN", "DFW", "ORD")

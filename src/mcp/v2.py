@@ -14,12 +14,11 @@ import sys
 import duckdb
 import joblib
 import numpy as np
-import pandas as pd
 
 from mcp import features as F
 from mcp.calibration import MonthStats, POLICIES, make_calibrator, month_stats
 from mcp.connections import ROOT, WEIGHTED
-from mcp.model import EPS, fit_gbm, _codes
+from mcp.model import EPS, fit_gbm
 from mcp.pricing import SEVERITY, load_config
 from mcp.split import where
 

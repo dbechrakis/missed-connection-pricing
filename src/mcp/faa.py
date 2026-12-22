@@ -26,8 +26,12 @@ import urllib.parse
 import urllib.request
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 from mcp.ingest import HUBS, ROOT
+
+if TYPE_CHECKING:
+    import numpy as np
 
 CACHE = ROOT / "data" / "external" / "faa"
 LIST_URL = "https://www.fly.faa.gov/adv/adv_list"

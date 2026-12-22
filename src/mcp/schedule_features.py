@@ -154,7 +154,7 @@ def seeds(n: int = 5) -> dict:
     regrade X1 (VALIDATION.md 7K). Writes results/schedule_features_seeds.json and refuses a second run."""
     from mcp.model import fit_gbm
     from mcp.v2 import FEATURE_SETS, LEAVES
-    from mcp.v3 import claim_cost, gap_label_sql, gsa_table, labels, month_file, month_predicate
+    from mcp.v3 import gap_label_sql, labels, month_file, month_predicate
     from mcp.variant import VARIANT
     assert VARIANT == "hist", "run with MCP_VARIANT=hist"
     if SEEDS_RESULT.exists():

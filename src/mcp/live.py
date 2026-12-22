@@ -25,7 +25,7 @@ from pathlib import Path
 import joblib
 import numpy as np
 
-from mcp.service import MAX_SLACK, MIN_SLACK, NEXT_FLIGHT, OFFER_AT, REFUSE_AT, PriceService, QuoteError, sha256
+from mcp.service import NEXT_FLIGHT, OFFER_AT, REFUSE_AT, PriceService, QuoteError, sha256
 
 ROOT = Path(__file__).resolve().parents[2]
 MODEL = ROOT / "models" / "pmiss.joblib"

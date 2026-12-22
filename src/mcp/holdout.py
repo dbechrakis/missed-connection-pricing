@@ -87,13 +87,12 @@ def run(months=range(1, 9), predicate: str | None = None, year: int = 2026, lags
     # static v2 never sees anything after December 2025, whatever state the rolling policy starts from
     static_cal = make_calibrator(v2["policy"], v2["k"], list(v2["cal_stats"]))
     known = list(initial_known) if initial_known is not None else list(v2["cal_stats"])   # Oct-Dec 2025, out-of-sample for the v2 GBM
-    parts, kept, dropped, month_rows = [], 0, 0, {}
+    parts, kept, dropped = [], 0, 0
     for month in months:
         src = f"read_parquet('{month_path(month, year)}')"
         df = con1.execute(F.feature_sql(src, predicate, 1.0, SEVERITY_FULL.as_posix(), with_keys=True)).fetchdf()
         d2 = con2.execute(F.feature_sql(src, predicate, 1.0, None, with_keys=True)).fetchdf()
         bad = df["overnight"].isna() | df["fare"].isna()
-        total = len(df)
         df = df[~bad].copy()
         dropped += int(bad.sum())
         d2["p_v2_raw"] = predict(v2, d2)

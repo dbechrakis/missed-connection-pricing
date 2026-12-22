@@ -1,5 +1,4 @@
 """The v3 demo table: overnight rows only, price = p x GSA cost / target, share within the cap per month."""
-import numpy as np
 import pandas as pd
 import pytest
 
