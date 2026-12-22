@@ -2,7 +2,7 @@
 
 # Missed-connection protection pricing
 
-> **Should a travel agency sell protection against missing a connection, at what price, and where should it refuse?** Answered from public US data only, then tested in public: the predictions below were written, hashed and tagged before the data they are judged on exists.
+> **Should a travel agency sell protection against missing a connection, at what price, and where should it refuse?** Answered from public US data only, then tested in public: every prediction below was written with its pass rule before the result was read, and 40 of them before the data they are judged on was published.
 
 | If you have | Read |
 | --- | --- |
@@ -110,7 +110,7 @@ These are limits, not footnotes. Of the 14 limits this project started with, **5
 
 ## How it was validated
 
-**[Scoreboard](SCOREBOARD.md):** every pre-registered prediction (61 across thirteen documents), each graded by a rule written before the data exists, and its status. Sixteen have been read: the five self-transfer predictions (one failed), the two forecast predictions (both passed), the coding audit's placebo (failed), and eight of the backcast's ten (three passed, five failed). The other 45 are pending.
+**[Scoreboard](SCOREBOARD.md):** every pre-registered prediction (62 across fourteen documents), each graded by a rule written before the result was read, and its status. 17 are graded, 9 passed and 8 failed: the five self-transfer predictions (one failed), the two forecast predictions (both passed), the coding audit's placebo (failed), eight of the backcast's ten (three passed, five failed) and the schedule test (failed). 4 are reported without a prediction and 41 are pending. **What the graded ones prove:** their data was already public when the rules were written, and their tags were added after the read, so that the rule came first rests on the author's commits. Of the pending ones, 40 are on months that BTS had not published when they were written. The other is C2, which stays ungraded because the placebo it depends on failed.
 
 Prices are set from information up to the booking, then scored on months the model has never seen. Every test was **pre-registered**: the protocol, the frozen model hashes and the list of what may not change afterwards were committed *locally* before the window was read. They reached GitHub together with the results, so the commit times are the author's own and cannot be independently checked; the two model files are in the repository so the frozen hashes can be verified. The next test (BTS data for September to December 2026, not yet published) has its protocol, frozen hashes and falsifiable expectations in [`PREREGISTRATION_2026H2.md`](PREREGISTRATION_2026H2.md), written and tagged before the data exists.
 

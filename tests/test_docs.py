@@ -269,6 +269,24 @@ def test_readme_limits_table_has_every_limit_with_a_status_and_the_counts_are_ri
     assert "agency-inputs.md" in sec
 
 
+def test_the_readme_and_the_write_up_quote_the_scoreboard_counts():
+    rows = json.loads((ROOT / "results" / "prereg_status.json").read_text(encoding="utf-8"))["expectations"]
+    n = {s: sum(1 for e in rows if e["status"] == s) for s in ("pass", "fail", "reported", "pending")}
+    graded = n["pass"] + n["fail"]
+    documents = {14: "fourteen", 15: "fifteen", 16: "sixteen"}[len({e["document"] for e in rows})]
+    forward = sum(1 for e in rows if e["status"] == "pending" and e["id"] != "C2")   # C2 is on published data and cannot be graded
+    readme, details = (" ".join((ROOT / f).read_text(encoding="utf-8").split()) for f in ("README.md", "DETAILS.md"))
+    assert f"{len(rows)} predictions across {documents} documents" in readme
+    assert f"{graded} are graded so far: {n['pass']} passed and {n['fail']} failed" in readme
+    assert f"{forward} predictions are on months that BTS had not published" in readme
+    assert f"({len(rows)} across {documents} documents)" in details
+    assert f"{graded} are graded, {n['pass']} passed and {n['fail']} failed" in details
+    assert f"{n['reported']} are reported without a prediction and {n['pending']} are pending" in details
+    # The graded predictions were read on published data, so no text may claim that all of them came before their data.
+    for text in (readme, details, (ROOT / "SCOREBOARD.md").read_text(encoding="utf-8")):
+        assert "before its data existed" not in text
+
+
 def test_market_evidence_note_says_what_was_not_found():
     text = (ROOT / "docs" / "market-evidence.md").read_text(encoding="utf-8")
     for needle in ("4% to 10% of trip cost", "about 25% of the ticket", "Not found.", "remains an assumption", "no number is quoted", "not a measurement"):
