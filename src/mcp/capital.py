@@ -39,7 +39,6 @@ def components(pi: float, claims, expected, week_start, attach, coc, level, n_si
     w = premium / premium.sum()
     retained_lr, ceded_cost = float((w * ret).sum()), float((w * ced).sum())
     ret_claims = ret * premium
-    ced_claims = ced * premium
     sim = risk.season_block_bootstrap_years(ret_claims, premium, week_start, n_sim=n_sim, block=block, seed=seed)["annual_loss_ratio"]
     cap = risk.capital_margin(sim, level=level, cost_of_capital=coc)
     return {"retained_loss_ratio": retained_lr, "stop_loss_cost": ceded_cost, "capital": cap["capital_per_premium"],

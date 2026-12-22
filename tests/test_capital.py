@@ -106,8 +106,6 @@ def test_part_7c_quotes_the_numbers_in_the_results_file():
         assert pct(v["pooled_loss_ratio_at_current_price"]) in part
     assert f"{a['weekly_loss_ratio']['weeks_above_100']} of 306 | {s['weekly_loss_ratio']['weeks_above_100']} of 306" in part
     assert f"{100 * a['weekly_loss_ratio']['worst']:.0f}% | {100 * s['weekly_loss_ratio']['worst']:.0f}%" in part
-    for v, other in ((a, "all"), (s, "sold")):
-        q = v["annual_loss_ratio_at_current_price"]
     assert f"{pct(a['annual_loss_ratio_at_current_price']['mean'])}, {pct(a['annual_loss_ratio_at_current_price']['var90_mean'])}, {pct(a['annual_loss_ratio_at_current_price']['var95_mean'])}" in part
     assert f"{pct(s['annual_loss_ratio_at_current_price']['mean'])}, {pct(s['annual_loss_ratio_at_current_price']['var90_mean'])}, {pct(s['annual_loss_ratio_at_current_price']['var95_mean'])}" in part
     sl = lambda v: ", ".join(pct(v["stop_loss_at_current_price"][k]) for k in ("attach_90%", "attach_100%", "attach_120%"))

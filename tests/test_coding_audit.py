@@ -1,5 +1,4 @@
 """mcp.coding_audit on planted effects: it finds a real fall, finds nothing in noise, adjusts for conditions, and reads no sealed month."""
-from datetime import datetime, timezone
 from pathlib import Path
 
 import numpy as np

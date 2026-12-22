@@ -28,7 +28,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 from mcp.connections import ROOT, WEIGHTED  # noqa: E402
 from mcp.features import OUT, create_stats, feature_sql  # noqa: E402
 from mcp.model import bucket_of, ece, fit_rates, cells, reliability, EPS  # noqa: E402
-from mcp.pricing import MODEL, SEVERITY, load_config, price, expected_cost  # noqa: E402
+from mcp.pricing import MODEL, SEVERITY, load_config  # noqa: E402
 from mcp.split import where  # noqa: E402
 
 THETAS = (0.0, 0.5, 1.0, 2.0)
@@ -118,7 +118,7 @@ def analyse(parts_sum: dict, cfg: dict, flat_train: float, models=MODELS, produc
     # realized / target = claims / (premium x target). Premium columns already include the 1/LR.
     def rt(sub, th, model):  # point + CI
         t = _tag(th)
-        sub = sub.assign(**{f"_p": sub[f"prem_{model}{t}"] * lr})
+        sub = sub.assign(**{"_p": sub[f"prem_{model}{t}"] * lr})
         return ratio_with_ci(sub, f"claim{t}", "_p", weeks=weeks)
 
     out["overall"] = {m: {_tag(th): rt(s, th, m) for th in THETAS} for m in models}

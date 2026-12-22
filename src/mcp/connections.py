@@ -9,7 +9,6 @@ Run:  python -m mcp.connections          (from src/)
 from __future__ import annotations
 
 import argparse
-from pathlib import Path
 
 import duckdb
 import yaml

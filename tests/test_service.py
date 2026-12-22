@@ -1,6 +1,5 @@
 """The serving layer: one table, three front ends (page, command line, API) that must agree."""
 import json
-import re
 from pathlib import Path
 
 import pytest
