@@ -55,7 +55,6 @@ def test_model_slack_expresses_the_gap_above_the_minimum_on_the_scale_the_model_
 
 
 def test_rolling_analysis_functions_on_a_toy_series():
-    import numpy as np
     import pandas as pd
     from mcp.v3_rolling import block_bootstrap_mean, monthly, weeks_to_learn, weekly
     w = pd.DataFrame({"ym": ["m1", "m1", "m2", "m2"], "week": ["a", "b", "c", "d"], "hub": ["ATL"] * 4, "sold": [True, False, True, True],

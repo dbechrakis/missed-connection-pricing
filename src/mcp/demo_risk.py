@@ -8,7 +8,6 @@ It has no script, so the page's own scripts and their tests are untouched. The b
 from __future__ import annotations
 
 import json
-import math
 
 import pandas as pd
 

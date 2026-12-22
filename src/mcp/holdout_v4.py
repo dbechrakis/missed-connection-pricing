@@ -17,7 +17,6 @@ import sys
 
 import duckdb
 import joblib
-import numpy as np
 import pandas as pd
 
 from mcp import features as F
@@ -26,7 +25,7 @@ from mcp.model import _codes
 from mcp.split import where
 from mcp.v3 import BUNDLE, claim_cost, frame_sql, gsa_table, month_file
 from mcp.v3_loading import FROZEN, measure, weekly_loss_ratio
-from mcp.variant import MARKETING, VARIANT
+from mcp.variant import VARIANT
 
 RESULTS = ROOT / "results" / "holdout_v4_next.json"
 SENSITIVITY = (1.0, 1.10, 1.16, 1.21, 1.30)

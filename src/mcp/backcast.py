@@ -31,7 +31,7 @@ from mcp.connections import ROOT, WEIGHTED
 from mcp.model import fit_gbm
 from mcp.pricing import SEVERITY
 from mcp.v2 import FEATURE_SETS, LEAVES
-from mcp.v3 import TARGET_LR, WTP_CAP, claim_cost, gap_label_sql, gsa_table, labels, month_file, month_predicate
+from mcp.v3 import claim_cost, gap_label_sql, gsa_table, labels, month_file, month_predicate
 from mcp.v3_rolling import ROW_COLS, aggregate, monthly
 from mcp.variant import HIST, VARIANT
 

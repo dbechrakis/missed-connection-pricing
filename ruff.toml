@@ -1,0 +1,3 @@
+# Real errors only: undefined and unused names, bad syntax. The layout of the study code is left as it was run.
+[lint]
+select = ["E9", "F"]

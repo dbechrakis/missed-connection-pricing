@@ -28,7 +28,6 @@ import numpy as np
 
 from mcp import features as F
 from mcp.connections import ROOT, WEIGHTED
-from mcp.ingest import HUBS
 from mcp.split import where
 
 RESULTS = ROOT / "results" / "voi.json"
@@ -131,7 +130,7 @@ def main() -> None:
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
-    from mcp.model import brier, fit_gbm, log_loss, norm
+    from mcp.model import brier, fit_gbm, log_loss
 
     fit, valid = build_frame("FIT", 3_000_000), build_frame("VALID", 2_000_000)
     print(f"fit {len(fit):,} rows, evaluation {len(valid):,} rows (inbound cancellations excluded)", flush=True)

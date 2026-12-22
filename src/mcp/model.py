@@ -11,7 +11,6 @@ Run:  python -m mcp.model            (from src/)
 from __future__ import annotations
 
 import json
-from pathlib import Path
 
 import duckdb
 import numpy as np
@@ -326,7 +325,7 @@ def final_main() -> None:
     fit, v1, v2 = load("FIT"), load("VALID1"), load("VALID2")
     base_rates = fit_rates(cells("FIT"), ("hub", "bucket"))
     leaves = json.loads(RESULTS_MODELS.read_text())["best_leaves"]
-    S, H, R = F.SCHEDULE, F.CATEGORICAL, F.ROUTE_HISTORY
+    H, R = F.CATEGORICAL, F.ROUTE_HISTORY
     candidates = {
         "hub + slack": ["hub", "slack_min"],
         "hub + slack + route history": ["hub", "slack_min"] + R,

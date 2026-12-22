@@ -27,7 +27,7 @@ import yaml
 from mcp.connections import ROOT
 from mcp.features import FLIGHTS, build
 from mcp.ingest import HUBS
-from mcp.model import BUCKET_MIN, N_BUCKETS, bucket_of, _codes
+from mcp.model import BUCKET_MIN, bucket_of, _codes
 from mcp.variant import sfx
 
 CONFIG = ROOT / "config" / "pricing.yaml"

@@ -3,7 +3,6 @@ import json
 import re
 from pathlib import Path
 
-import pandas as pd
 
 from mcp import demo_risk as D
 

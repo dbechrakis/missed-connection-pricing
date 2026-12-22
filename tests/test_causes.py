@@ -1,5 +1,4 @@
 """Cause attribution of missed connections, on hand-built flights with known answers."""
-import datetime as dt
 
 import duckdb
 import pytest
