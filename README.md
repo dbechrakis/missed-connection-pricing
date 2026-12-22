@@ -1,5 +1,7 @@
 # Missed-Connection Protection Pricing
 
+[![CI](https://github.com/dbechrakis/missed-connection-pricing/actions/workflows/ci.yml/badge.svg)](https://github.com/dbechrakis/missed-connection-pricing/actions/workflows/ci.yml)
+
 **Should an online travel agency sell protection against a missed flight connection? At what price, and where should it refuse to sell?**
 
 This project answers with a price for every hub, airline and connection time. It is built from 8.1 million real US flights and served by a live API. It was then tested on months the model had never seen, with every prediction and its pass rule written down before the result was read.
