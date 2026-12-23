@@ -42,7 +42,7 @@ Six earlier years were loaded and tested under pre-registrations written first (
 - **Demand.** How many travellers buy, at what price, and whether the riskiest connections buy more. Public data cannot answer this.
 - **The test:** randomised price arms (0.8×, 1.0×, 1.25× the model price), a message test ("covers your hotel" against "covers a missed connection"), and a no-offer control as a guardrail on booking conversion.
 - **Sample size:** the price rises with risk, so how strongly risky connections self-select *beyond price* can only be measured from the price arms. At a 2% attach rate, telling apart a θ that differs by 0.5 needs about **51,000 travellers** shown the offer (about 2,500 to see the net tilt of buyers toward risk at the prices charged, which is not the same thing). Sizes for every assumption are in the [product brief](product-brief.md#7-the-experiment).
-- **Whether the gap cover's pricing holds.** This is already being tested: it was [pre-registered](../PREREGISTRATION_2026H2_V3.md) before September to December 2026 existed, and is judged on September to November. The first read is planned for when November is published, probably early February 2027, so it covers three months (decided on 8 November, before any of the data exists).
+- **Whether the gap cover's pricing holds.** This is already being tested: it was [pre-registered](../preregistrations/PREREGISTRATION_2026H2_V3.md) before September to December 2026 existed, and is judged on September to November. The first read is planned for when November is published, probably early February 2027, so it covers three months (decided on 8 November, before any of the data exists).
 
 ## Self-transfers: tested, and not yet priced right
 

@@ -125,7 +125,7 @@ def test_the_holdout_refuses_a_second_read(tmp_path, monkeypatch):
 
 
 def test_the_module_matches_the_preregistration():
-    text = (ROOT / "PREREGISTRATION_V5_SELF_TRANSFER.md").read_text(encoding="utf-8")
+    text = (ROOT / "preregistrations" / "PREREGISTRATION_V5_SELF_TRANSFER.md").read_text(encoding="utf-8")
     assert v5.T_MIN == 90 and (v5.GAP_LO, v5.GAP_HI) == (90, 300) and v5.TARGET_LR == 0.65 and v5.CAP == 0.10
     assert v5.K_GRID == (0, 50, 200, 1000) and v5.WINDOWS["SEALED"] == ("2026-01", "2026-08")
     assert "**January to August 2026**" in text and "{0, 50, 200, 1000}" in text and "T = 90 minutes" in text

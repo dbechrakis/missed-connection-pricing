@@ -19,7 +19,7 @@ def test_the_frozen_prices_are_the_ones_recorded_before_the_window_exists():
 
 
 def test_the_module_matches_the_preregistration():
-    text = (ROOT / "PREREGISTRATION_V5_2_LOADING.md").read_text(encoding="utf-8")
+    text = (ROOT / "preregistrations" / "PREREGISTRATION_V5_2_LOADING.md").read_text(encoding="utf-8")
     assert "**Loading: λ = 1.16**" in text and "**January 2024 to August 2026**" in text and "**December 2026 to February 2027**, read **once**" in text
     assert v5_2.WINDOW == ("2026-12", "2027-02") and v5_2.REACH == (0.65, 0.85) and "**65% to 85%**" in text
 

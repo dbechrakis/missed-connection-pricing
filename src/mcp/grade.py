@@ -229,7 +229,7 @@ def grade_hub_season(results: list[dict]) -> dict:
 def render(status: dict) -> str:
     """SCOREBOARD.md from the status file: one row per pre-registered prediction."""
     icon = {"pending": "pending", "pass": "**passed**", "fail": "**failed**", "reported": "reported"}
-    rows = "\n".join(f"| {e['id']} | {e['claim']} | [{e['tag']}]({e['document']}) | {icon[e['status']]} | {e['result'] or ''} |" for e in status["expectations"])
+    rows = "\n".join(f"| {e['id']} | {e['claim']} | [{e['tag']}](preregistrations/{e['document']}) | {icon[e['status']]} | {e['result'] or ''} |" for e in status["expectations"])
     done = sum(1 for e in status["expectations"] if e["status"] in ("pass", "fail"))
     reported = sum(1 for e in status["expectations"] if e["status"] == "reported")
     return f"""# Scoreboard: every pre-registered prediction and how it turned out

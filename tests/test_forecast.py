@@ -104,7 +104,7 @@ def test_gain_is_a_percentage_of_the_base_loss():
 
 
 def test_the_windows_and_the_rule_are_the_ones_the_pre_registration_states():
-    text = (ROOT / "PREREGISTRATION_V6_FORECAST.md").read_text(encoding="utf-8")
+    text = (ROOT / "preregistrations" / "PREREGISTRATION_V6_FORECAST.md").read_text(encoding="utf-8")
     assert FC.FIT_WINDOW == ("2024-02-01", "2025-09-01") and FC.TEST_WINDOW == ("2025-09-01", "2026-09-01")
     assert FC.LEADS == (1, 2, 3, 5, 7) and FC.RULE_RATIO == 1.5 and FC.RULE_LEAD == 3 and FC.SHARES == (0.10, 0.20, 0.30) and FC.THETAS == (0.0, 1.0)
     assert FC.GATE_PCT == 1.0 and (FC.BEFORE, FC.AFTER) == (1, 3)

@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def test_the_frozen_multipliers_are_the_ones_the_pre_registration_hashes():
     raw = (ROOT / "models" / "v6_season.json").read_bytes()
-    text = (ROOT / "PREREGISTRATION_V6_FORWARD.md").read_text(encoding="utf-8")
+    text = (ROOT / "preregistrations" / "PREREGISTRATION_V6_FORWARD.md").read_text(encoding="utf-8")
     assert hashlib.sha256(raw).hexdigest() in text
     s = v6.load_season()
     assert sorted(s["multiplier"]) == [f"{m:02d}" for m in range(1, 13)] and s["kappa"] == 1.0
@@ -27,7 +27,7 @@ def test_the_frozen_multipliers_are_the_ones_the_pre_registration_hashes():
 
 
 def test_the_bands_and_the_autumn_prediction_in_the_document_match_the_code():
-    text = (ROOT / "PREREGISTRATION_V6_FORWARD.md").read_text(encoding="utf-8")
+    text = (ROOT / "preregistrations" / "PREREGISTRATION_V6_FORWARD.md").read_text(encoding="utf-8")
     s = v6.load_season()
     assert (v6.SIGMA, v6.RHO) == (s["residual_sd_leave_one_year_out"], s["residual_lag1_autocorrelation"]) == (grade.SIGMA_FORWARD, grade.RHO_FORWARD)
     assert f"{v6.band_half_width(3):.3f}" in text and "1 ± 0.287" in text

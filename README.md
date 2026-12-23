@@ -25,7 +25,7 @@ The **loss ratio** is claims paid divided by fees collected. A target of 65% mea
 
 ## Why it is different
 
-- **Pre-registered, read once.** 62 predictions across fourteen documents, each with a pass rule fixed before the result was read. 17 are graded so far: 9 passed and 8 failed, and the failures are reported next to the passes in the [scoreboard](SCOREBOARD.md). Those 17 were read on data that was already public, so their order rests on my commit times. The stronger test is still to come: 40 predictions are on months that BTS had not published when they were written.
+- **Pre-registered, read once.** 62 entries across [fourteen documents](preregistrations): 57 predictions, each with a pass rule fixed before the result was read, and 5 questions with no prediction, reported either way. 17 are graded so far: 9 passed and 8 failed, and the failures are reported next to the passes in the [scoreboard](SCOREBOARD.md). Those 17 were read on data that was already public, so their order rests on my commit times. The stronger test is still to come: 39 predictions are on months that BTS had not published when they were written.
 - **It found its own weak spot.** An audit of the model's assumptions changed the product from "insure every miss" to "insure the gap airlines do not pay for".
 - **It is a working service.** Not a notebook.
 
@@ -39,8 +39,10 @@ The **loss ratio** is claims paid divided by fees collected. A target of 65% mea
 | Cost | €0, inside the Container Apps free grant, with a budget alert |
 
 ```bash
-curl "https://missed-connection-api.orangepond-baf85580.germanywestcentral.azurecontainerapps.io/v2/quote-live?hub=ORD&airline=UA&connection_minutes=75"
+curl "https://missed-connection-api.orangepond-baf85580.germanywestcentral.azurecontainerapps.io/gap-quote?hub=ORD&minutes=90&month=2026-12&mct=60"
 ```
+
+This asks for the gap cover on a 90 minute connection at Chicago in December. It answers with a price of $40.08, or $46.49 with the safety margin now under test, for a night away that happens on 10.9% of such connections, and with the advice to offer it only on some of them. `/v2/quote-live` prices the older cover, which pays on every miss.
 
 The first call after an idle spell takes a few seconds while the container starts.
 
@@ -78,7 +80,7 @@ All 14 original limits and their status are in [DETAILS.md](DETAILS.md#what-this
 
 ## Go deeper
 
-[Decision memo](docs/decision-memo.md) · [Product brief](docs/product-brief.md) · [Method](docs/method.md) · [Validation](VALIDATION.md) · [Pre-registration](PREREGISTRATION_2026H2.md) · [Decision log](docs/decisions.md) · [Full write-up](DETAILS.md)
+[Decision memo](docs/decision-memo.md) · [Product brief](docs/product-brief.md) · [Method](docs/method.md) · [Validation](VALIDATION.md) · [Pre-registrations](preregistrations/PREREGISTRATION_2026H2.md) · [Decision log](docs/decisions.md) · [Full write-up](DETAILS.md)
 
 Data: [BTS On-Time](https://transtats.bts.gov/DatabaseInfo.asp?QO_VQ=EFD), [BTS DB1B](https://transtats.bts.gov/DatabaseInfo.asp?QO_VQ=EFI), [IEM ASOS weather](https://mesonet.agron.iastate.edu/request/download.phtml), GSA per-diem rates. All public, no company data.
 

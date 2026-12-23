@@ -237,5 +237,5 @@ def test_the_addendum_rules_for_unscorable_hub_months_and_the_covered_edge():
     assert graded["K1"]["pass"] and "24 hub-months" in graded["K2"]["value"]
     too_few = [dict(r, z=float("nan")) for r in rows[:7]] + rows[7:]
     assert "not graded" in grade.grade_hub_season([{"rows": too_few[:15]}, {"rows": too_few[15:]}])["K1"]["value"]
-    text = (ROOT / "PREREGISTRATION_V7_HUB_SEASON_ADDENDUM.md").read_text(encoding="utf-8")
+    text = (ROOT / "preregistrations" / "PREREGISTRATION_V7_HUB_SEASON_ADDENDUM.md").read_text(encoding="utf-8")
     assert "prereg-v7-hub-season-addendum" in text and ";" not in text

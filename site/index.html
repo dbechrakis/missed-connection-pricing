@@ -85,15 +85,15 @@ footer { margin-top: 44px; padding-top: 18px; border-top: 1px solid var(--line);
   <section id="found" aria-label="What was found">
     <div class="metrics">
       <div class="metric"><div class="k">Misses that are not the airline's fault</div><div class="v" id="f-gap"></div><div class="s">BTS delay causes; the airline already pays for the rest</div></div>
-      <div class="metric"><div class="k">Loss ratio as it would be sold</div><div class="v" id="f-sold"></div><div class="s" id="f-sold-s"></div></div>
-      <div class="metric"><div class="k">With the pre-registered loading</div><div class="v" id="f-load"></div><div class="s" id="f-load-s"></div></div>
-      <div class="metric"><div class="k">Months above 100%</div><div class="v" id="f-months"></div><div class="s" id="f-months-s"></div></div>
+      <div class="metric"><div class="k">Paid out for every $100 collected</div><div class="v" id="f-sold"></div><div class="s" id="f-sold-s"></div></div>
+      <div class="metric"><div class="k">The same with a safety margin</div><div class="v" id="f-load"></div><div class="s" id="f-load-s"></div></div>
+      <div class="metric"><div class="k">Months that lost money</div><div class="v" id="f-months"></div><div class="s" id="f-months-s"></div></div>
     </div>
     <p class="hint">Read next: <a href="https://github.com/dbechrakis/missed-connection-pricing/blob/main/docs/decision-memo.md">the one-page memo</a> · <a href="https://github.com/dbechrakis/missed-connection-pricing/blob/main/SCOREBOARD.md">the scoreboard of pre-registered predictions</a> · <a href="https://github.com/dbechrakis/missed-connection-pricing/blob/main/VALIDATION.md">how it was tested</a></p>
   </section>
 
   <h2 id="gap-cover">The gap cover: the hotel night the airline won't pay for</h2>
-  <p>US airlines already rebook a missed connection for free, and pay the hotel when an overnight disruption is their fault. The night after a weather or air-traffic disruption is the gap nobody covers. This cover pays the official government hotel-and-meals rate for the hub and month, only when the connection is missed, the next flight is the next day, and the delay is not coded to the airline. <span class="hint">(Model v3, connections paired the way tickets are sold. <a href="https://github.com/dbechrakis/missed-connection-pricing/blob/main/PREREGISTRATION_2026H2_V3.md">Pre-registered</a> for September to December 2026, results not in yet.)</span></p>
+  <p>US airlines already rebook a missed connection for free, and pay the hotel when an overnight disruption is their fault. The night after a weather or air-traffic disruption is the gap nobody covers. This cover pays the official government hotel-and-meals rate for the hub and month, only when the connection is missed, the next flight is the next day, and the delay is not coded to the airline. <span class="hint">(Model v3, connections paired the way tickets are sold. <a href="https://github.com/dbechrakis/missed-connection-pricing/blob/main/preregistrations/PREREGISTRATION_2026H2_V3.md">Pre-registered</a> for September to December 2026, results not in yet.)</span></p>
 
   <div class="grid">
     <section class="card" aria-label="Choose a connection for the gap cover">
@@ -406,14 +406,14 @@ footer { margin-top: 44px; padding-top: 18px; border-top: 1px solid var(--line);
     var pc = function (x, d) { return (x * 100).toFixed(d || 0) + "%"; };
     if (A.gap_shares) $("f-gap").textContent = pc(A.gap_shares.broad, 1) + " to " + pc(A.gap_shares.strict, 1);
     if (A.rolling) {
-      $("f-sold").textContent = pc(A.rolling.loss_ratio);
-      $("f-sold-s").textContent = "against a " + pc(G.assumptions.target_loss_ratio) + " target, " + A.rolling.months + " backtest months";
+      $("f-sold").textContent = "$" + (A.rolling.loss_ratio * 100).toFixed(0);
+      $("f-sold-s").textContent = "the plan was $" + (G.assumptions.target_loss_ratio * 100).toFixed(0) + ", over " + A.rolling.months + " months the prices had not seen";
       $("f-months").textContent = A.rolling.months_above_100 + " of " + A.rolling.months;
-      $("f-months-s").textContent = A.rolling.weeks_above_100 + " of " + A.rolling.weeks + " weeks above 100%";
+      $("f-months-s").textContent = A.rolling.weeks_above_100 + " of " + A.rolling.weeks + " weeks paid out more than they took in";
     }
     if (A.loading) {
-      $("f-load").textContent = pc(A.loading.loaded_loss_ratio_out_of_sample);
-      $("f-load-s").textContent = "a loading refitted monthly on earlier months, out of sample (from " + pc(A.loading.unloaded_loss_ratio_out_of_sample) + "); frozen at " + A.loading.lambda.toFixed(2) + " for the pre-registered test";
+      $("f-load").textContent = "$" + (A.loading.loaded_loss_ratio_out_of_sample * 100).toFixed(0);
+      $("f-load-s").textContent = "it was $" + (A.loading.unloaded_loss_ratio_out_of_sample * 100).toFixed(0) + " in the same months without it. Prices " + ((A.loading.lambda - 1) * 100).toFixed(0) + "% higher are now fixed for the next test";
     }
   })();
 

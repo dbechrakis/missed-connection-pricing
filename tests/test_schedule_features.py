@@ -91,7 +91,7 @@ def test_weighted_log_loss_matches_a_hand_calculation():
 
 
 def test_the_expectation_is_graded_by_the_tie_band_the_document_states():
-    text = (ROOT / "PREREGISTRATION_V6_SCHEDULE.md").read_text(encoding="utf-8")
+    text = (ROOT / "preregistrations" / "PREREGISTRATION_V6_SCHEDULE.md").read_text(encoding="utf-8")
     assert "Gain ≤ 0.0002" in text and S.TIE_BAND == 0.0002 and S.FIT == ("2018-01", "2023-01") and S.TEST == ("2023-01", "2023-12") and S.FRAC == 0.20
     for f in S.FEATURES:
         assert f"`{f}`" in text

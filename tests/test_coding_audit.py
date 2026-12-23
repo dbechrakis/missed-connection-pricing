@@ -128,7 +128,7 @@ def test_nothing_from_september_2026_is_read_and_the_audit_is_read_once(tmp_path
 
 
 def test_the_pre_registration_states_the_constants_the_code_uses():
-    text = (ROOT / "PREREGISTRATION_V6_CODING.md").read_text(encoding="utf-8")
+    text = (ROOT / "preregistrations" / "PREREGISTRATION_V6_CODING.md").read_text(encoding="utf-8")
     for needle in ("1 September 2022", "1 June 2022", "1 January 2023", "1 September 2019", "200 flights", "1,000 cancelled", "2,000 draws", "seed 0", "4.1%"):
         assert needle in text, needle
     assert round(C.MATERIAL_POINTS / (100 * C.GAP_SHARE_STRICT), 3) == 0.041

@@ -55,7 +55,7 @@ def test_the_window_is_read_once(tmp_path, monkeypatch):
 
 
 def test_the_module_matches_the_preregistration():
-    text = (ROOT / "PREREGISTRATION_V5_1_LEVEL.md").read_text(encoding="utf-8")
+    text = (ROOT / "preregistrations" / "PREREGISTRATION_V5_1_LEVEL.md").read_text(encoding="utf-8")
     assert v5_1.LAG == 5 and "**m − 5**" in text
     assert v5_1.CANDIDATES == tuple(re.findall(r"^\| `(\w+)` \|", text, flags=re.M))
     assert v5_1.DEV_TARGETS == ("2025-07", "2026-08") and v5_1.NEXT == ("2026-09", "2026-11")

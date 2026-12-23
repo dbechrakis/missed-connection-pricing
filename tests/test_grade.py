@@ -51,11 +51,11 @@ def test_every_prediction_in_the_nine_documents_is_on_the_scoreboard_and_only_v5
     status = json.loads((ROOT / "results" / "prereg_status.json").read_text(encoding="utf-8"))
     on_board = {e["id"]: e for e in status["expectations"]}
     for e in on_board.values():
-        text = (ROOT / e["document"]).read_text(encoding="utf-8")
+        text = (ROOT / "preregistrations" / e["document"]).read_text(encoding="utf-8")
         assert re.search(rf"^(\| {e['id']} \||- \*\*{e['id']}\.\*\*)", text, flags=re.M), (e["id"], e["document"])
     in_docs = set()
     for doc in {e["document"] for e in on_board.values()}:
-        text = (ROOT / doc).read_text(encoding="utf-8")
+        text = (ROOT / "preregistrations" / doc).read_text(encoding="utf-8")
         in_docs |= set(re.findall(r"^\| ([EAVLSRWBCFGHQX]\d+) \|", text, flags=re.M))
         in_docs |= set(re.findall(r"^- \*\*(K\d+)\.\*\*", text, flags=re.M))
     assert in_docs == set(on_board) and len(on_board) == 62
@@ -97,7 +97,7 @@ def backcast_result(**over):
 
 
 def test_the_backcast_bands_are_the_ones_the_document_states_and_derive_from_the_development_numbers():
-    text = (ROOT / "PREREGISTRATION_V6_BACKCAST.md").read_text(encoding="utf-8")
+    text = (ROOT / "preregistrations" / "PREREGISTRATION_V6_BACKCAST.md").read_text(encoding="utf-8")
     assert f"{grade.b1_band(44):.3f}" in text and "0.241" in text and "0.70" in text
     assert f"{grade.B2_BAND[0]:.2f} to {grade.B2_BAND[1]:.2f}" in text
     assert f"{grade.B4_BAND[0]:.0%} to {grade.B4_BAND[1]:.0%}" in text
@@ -150,7 +150,7 @@ def test_the_addendum_reason_is_arithmetic_that_can_be_checked():
     months = [(y, m) for y in range(2019, 2024) for m in range(1, 13)]
     pandemic = [(y, m) for y, m in months if date(2020, 3, 1) <= date(y, m, 1) <= date(2021, 6, 1)]
     assert len(months) == 60 and len(pandemic) == 16 and len(months) - len(pandemic) == 44 < 48
-    text = (ROOT / "PREREGISTRATION_V6_BACKCAST_ADDENDUM.md").read_text(encoding="utf-8")
+    text = (ROOT / "preregistrations" / "PREREGISTRATION_V6_BACKCAST_ADDENDUM.md").read_text(encoding="utf-8")
     assert "**44** observed months" in text and "16 of 60" in text
     status = json.loads((ROOT / "results" / "prereg_status.json").read_text(encoding="utf-8"))
     rows = {e["id"]: e for e in status["expectations"]}
@@ -168,6 +168,6 @@ def test_the_forecast_expectations_are_graded_by_the_rules_the_document_states()
     assert not grade.grade_forecast({**base, "rule": {"s20_theta1": {"weeks_above_100_with_rule": 14, "weeks_above_100_without_rule": 14}}})["F2"]["pass"]
     null = grade.grade_forecast({**base, "gate_passed": False})
     assert "F2" not in null and "F1" in null
-    text = (ROOT / "PREREGISTRATION_V6_FORECAST.md").read_text(encoding="utf-8")
+    text = (ROOT / "preregistrations" / "PREREGISTRATION_V6_FORECAST.md").read_text(encoding="utf-8")
     for needle in ("1 February 2024", "1 September 2025 to 31 August 2026", "1.5 times", "10%, 20%, 30%", "under 1% at every lead", "lead 3"):
         assert needle in text, needle

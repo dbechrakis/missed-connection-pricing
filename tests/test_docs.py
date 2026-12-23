@@ -65,14 +65,14 @@ def test_the_quoted_validation_windows_match_the_code():
 
 def test_preregistration_hashes_match_the_frozen_files():
     import hashlib
-    text = (ROOT / "PREREGISTRATION_2026H2.md").read_text(encoding="utf-8")
+    text = (ROOT / "preregistrations" / "PREREGISTRATION_2026H2.md").read_text(encoding="utf-8")
     for rel in ("models/pmiss.joblib", "models/pmiss_v2.joblib", "models/v2_state.json", "config/pricing.yaml", "config/guards.yaml"):
         h = hashlib.sha256((ROOT / rel).read_bytes()).hexdigest()
         assert h in text, f"{rel} no longer matches the hash in PREREGISTRATION_2026H2.md"
 
 
 def test_preregistration_commands_and_flags_exist():
-    text = (ROOT / "PREREGISTRATION_2026H2.md").read_text(encoding="utf-8")
+    text = (ROOT / "preregistrations" / "PREREGISTRATION_2026H2.md").read_text(encoding="utf-8")
     holdout = (ROOT / "src" / "mcp" / "holdout.py").read_text(encoding="utf-8")
     for flag in ("--next",):
         assert flag in text and flag in holdout
@@ -82,7 +82,7 @@ def test_preregistration_commands_and_flags_exist():
 
 def test_preregistration_window_is_the_one_in_the_code_and_starts_after_everything_used():
     from mcp.split import WINDOWS
-    text = (ROOT / "PREREGISTRATION_2026H2.md").read_text(encoding="utf-8")
+    text = (ROOT / "preregistrations" / "PREREGISTRATION_2026H2.md").read_text(encoding="utf-8")
     assert WINDOWS["NEXT"] == ("2026-09-01", "2027-01-01") and "1 September to 31 December 2026" in text
 
 
@@ -104,7 +104,7 @@ def test_pricing_config_hash_is_reproducible_on_any_operating_system():
     h = hashlib.sha256((ROOT / "config" / "pricing.yaml").read_bytes().replace(b"\r\n", b"\n")).hexdigest()
     assert h == "75e1db9fda3e188955a0201ea9a29ae317c88deec5619395cfe2bfd89a9e8979"
     assert h in (ROOT / "VALIDATION.md").read_text(encoding="utf-8")
-    assert h in (ROOT / "PREREGISTRATION_2026H2.md").read_text(encoding="utf-8")
+    assert h in (ROOT / "preregistrations" / "PREREGISTRATION_2026H2.md").read_text(encoding="utf-8")
 
 
 # ---- the addendum -------------------------------------------------------------------------------------------
@@ -112,7 +112,7 @@ def test_pricing_config_hash_is_reproducible_on_any_operating_system():
 def test_addendum_hash_and_parameters_match_the_monitoring_config():
     import hashlib
     import yaml
-    text = (ROOT / "PREREGISTRATION_2026H2_ADDENDUM.md").read_text(encoding="utf-8")
+    text = (ROOT / "preregistrations" / "PREREGISTRATION_2026H2_ADDENDUM.md").read_text(encoding="utf-8")
     raw = (ROOT / "config" / "monitoring.yaml").read_bytes()
     assert hashlib.sha256(raw).hexdigest() in text
     cfg = yaml.safe_load(raw)["monitoring"]
@@ -120,12 +120,12 @@ def test_addendum_hash_and_parameters_match_the_monitoring_config():
 
 
 def test_addendum_states_the_limit_that_the_quiet_costs_sensitivity_and_that_it_was_not_blind():
-    text = (ROOT / "PREREGISTRATION_2026H2_ADDENDUM.md").read_text(encoding="utf-8")
+    text = (ROOT / "preregistrations" / "PREREGISTRATION_2026H2_ADDENDUM.md").read_text(encoding="utf-8")
     assert "Not blind" in text and "costs sensitivity" in text and "A1" in text and "A3" in text
 
 
 def test_addendum_commands_exist():
-    text = (ROOT / "PREREGISTRATION_2026H2_ADDENDUM.md").read_text(encoding="utf-8")
+    text = (ROOT / "preregistrations" / "PREREGISTRATION_2026H2_ADDENDUM.md").read_text(encoding="utf-8")
     src = (ROOT / "src" / "mcp" / "monitor.py").read_text(encoding="utf-8")
     for flag in ("--accept-preregistration", "--dry", "--legacy-bands", "--replay"):
         assert flag in text and flag in src
@@ -135,7 +135,7 @@ def test_addendum_commands_exist():
 
 def test_v3_preregistration_freezes_the_artefacts_the_test_will_use():
     import hashlib
-    text = (ROOT / "PREREGISTRATION_2026H2_V3.md").read_text(encoding="utf-8")
+    text = (ROOT / "preregistrations" / "PREREGISTRATION_2026H2_V3.md").read_text(encoding="utf-8")
     for rel in ("models/pmiss_v3.joblib", "models/v3_state.json", "results/gsa_costs.json"):
         raw = (ROOT / rel).read_bytes()
         raw = raw if rel.endswith(".joblib") else raw.replace(b"\r\n", b"\n")
@@ -145,7 +145,7 @@ def test_v3_preregistration_freezes_the_artefacts_the_test_will_use():
 def test_v3_preregistration_numbers_match_the_development_results():
     import numpy as np
     from mcp.v3 import TARGET_LR, WTP_CAP
-    text = (ROOT / "PREREGISTRATION_2026H2_V3.md").read_text(encoding="utf-8")
+    text = (ROOT / "preregistrations" / "PREREGISTRATION_2026H2_V3.md").read_text(encoding="utf-8")
     r = np.array(list(json.loads((ROOT / "results" / "v3_robustness.json").read_text())[
         "all       v1 set          none         k=0"]["months"].values()))
     sigma = r.std(ddof=1)
@@ -234,7 +234,7 @@ def test_audit_numbers_in_validation_memo_brief_readme_and_demo_match_the_result
     demo = json.loads(re.sub(r"^window\.PRICES_V3 = |;\s*$", "", (ROOT / "site" / "prices_v3.js").read_text(encoding="utf-8")))["audit"]
     assert demo["rolling"]["loss_ratio"] == sold["pooled_loss_ratio"] and demo["rolling"]["months_above_100"] == sold["months_loss_ratio_above_100"]
     assert demo["mct_realized_over_target"] == m and demo["mct_buffer_realized_over_target"] == bm
-    assert "1.54" in (ROOT / "PREREGISTRATION_2026H2_V3.md").read_text(encoding="utf-8")        # V2 as frozen is about all connections
+    assert "1.54" in (ROOT / "preregistrations" / "PREREGISTRATION_2026H2_V3.md").read_text(encoding="utf-8")        # V2 as frozen is about all connections
     assert f"{every['ratio_sd']:.2f}" in val and "0.197" in val
 
 
@@ -274,10 +274,15 @@ def test_the_readme_and_the_write_up_quote_the_scoreboard_counts():
     graded = n["pass"] + n["fail"]
     documents = {14: "fourteen", 15: "fifteen", 16: "sixteen"}[len({e["document"] for e in rows})]
     forward = sum(1 for e in rows if e["status"] == "pending" and e["id"] != "C2")   # C2 is on published data and cannot be graded
+    assert next(e for e in rows if e["id"] == "E6")["status"] == "pending"                   # so one of the forward entries is not a prediction
     readme, details = (" ".join((ROOT / f).read_text(encoding="utf-8").split()) for f in ("README.md", "DETAILS.md"))
-    assert f"{len(rows)} predictions across {documents} documents" in readme
+    none = {e["id"] for e in rows if re.search(r"no prediction", e["claim"], re.I)}         # reported either way, no pass rule
+    assert none == {"E6", "B9", "B10", "K3", "K4"}
+    open_text = f"{len(rows) - len(none)} predictions, each with a pass rule fixed before the result was read, and {len(none)} questions with no prediction"
+    assert f"{len(rows)} entries across [{documents} documents](preregistrations): {open_text}" in readme
+    assert f"{len(rows) - len(none)} are predictions" in details and f"The other {len(none)} make no prediction" in details
     assert f"{graded} are graded so far: {n['pass']} passed and {n['fail']} failed" in readme
-    assert f"{forward} predictions are on months that BTS had not published" in readme
+    assert f"{forward - 1} predictions are on months that BTS had not published" in readme
     assert f"({len(rows)} across {documents} documents)" in details
     assert f"{graded} are graded, {n['pass']} passed and {n['fail']} failed" in details
     assert f"{n['reported']} are reported without a prediction and {n['pending']} are pending" in details
@@ -305,7 +310,7 @@ def test_the_first_read_of_the_v3_test_is_fixed_in_advance_and_documented_in_the
 
 def test_v4_preregistration_freezes_the_artefacts_and_its_numbers_match_the_development_results():
     import hashlib
-    text = (ROOT / "PREREGISTRATION_2026H2_V4.md").read_text(encoding="utf-8")
+    text = (ROOT / "preregistrations" / "PREREGISTRATION_2026H2_V4.md").read_text(encoding="utf-8")
     for rel in ("models/pmiss_v3.joblib", "models/v4_loading.json", "results/gsa_costs.json"):
         raw = (ROOT / rel).read_bytes()
         raw = raw if rel.endswith(".joblib") else raw.replace(b"\r\n", b"\n")
