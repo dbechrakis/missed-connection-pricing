@@ -1,6 +1,6 @@
 # Pre-registration: v5.1, the self-transfer cover with a level that follows recent months, on September to November 2026
 
-Written **10 November 2026**. At 15:55 UTC that day the BTS download addresses for September, October and November 2026 (both the Reporting Carrier and the Marketing Carrier files) all returned "not found". It is a separate document; `PREREGISTRATION_V5_SELF_TRANSFER.md` and every earlier pre-registration are unchanged. The commit that adds it is pushed to GitHub before the selection below is run, and the frozen prices are committed before any of the test window exists. Drafted by Claude for the author.
+Written **10 November 2026**. At 15:55 UTC that day the BTS download addresses for September, October and November 2026 (both the Reporting Carrier and the Marketing Carrier files) all returned "not found". It is a separate document; `PREREGISTRATION_V5_SELF_TRANSFER.md` and every earlier pre-registration are unchanged. The commit that adds it is pushed to GitHub before the selection below is run, and the frozen prices are committed before any of the test window exists.
 
 ## 1. What failed, and what this tests
 

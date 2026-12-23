@@ -1,6 +1,6 @@
 # Addendum 1 to the v6 forward pre-registration: a loaded series reported next to the seasonal price
 
-Written **14 November 2026**, before any BTS month after August 2026 exists in this project and before any month of the 2027 windows has been ingested, built or scored. It amends `PREREGISTRATION_V6_FORWARD.md`, which is not edited. Every expectation, band, window and rule of that document stands. The commit that adds this one is pushed to GitHub before any such month is ingested, and a tag marks it (`prereg-v6-forward-addendum`). Drafted by Claude for the author, on the author's instruction.
+Written **14 November 2026**, before any BTS month after August 2026 exists in this project and before any month of the 2027 windows has been ingested, built or scored. It amends `PREREGISTRATION_V6_FORWARD.md`, which is not edited. Every expectation, band, window and rule of that document stands. The commit that adds this one is pushed to GitHub before any such month is ingested, and a tag marks it (`prereg-v6-forward-addendum`).
 
 ## 1. Why
 

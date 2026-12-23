@@ -1,6 +1,6 @@
 # Pre-registration: v6 backcast, the pricing procedures on January 2019 to December 2023
 
-Written **12 November 2026**, before any BTS on-time file for a month earlier than January 2024 has been downloaded, ingested, built or scored by this project. It is a separate document. No earlier pre-registration is edited. The commit that adds it is pushed to GitHub before the first download of any 2018 to 2023 data, and that push bounds when it was fixed. A tag marks the commit (`prereg-v6-backcast`, created by `.github/workflows/preregistration-tags.yml` as for v5). Drafted by Claude for the author, as the decision log records for earlier rounds.
+Written **12 November 2026**, before any BTS on-time file for a month earlier than January 2024 has been downloaded, ingested, built or scored by this project. It is a separate document. No earlier pre-registration is edited. The commit that adds it is pushed to GitHub before the first download of any 2018 to 2023 data, and that push bounds when it was fixed. A tag marks the commit (`prereg-v6-backcast`, created by `.github/workflows/preregistration-tags.yml` as for v5).
 
 ## 1. The question
 

@@ -1,6 +1,6 @@
 # Addendum 1 to the v6 backcast pre-registration: two expectations that could not be graded, and the self-transfer rules
 
-Written **12 November 2026**, before any BTS on-time file for a month earlier than January 2024 has been downloaded, and so before any outcome of the backcast exists. It amends `PREREGISTRATION_V6_BACKCAST.md`, which is not edited. Where the two differ, this document governs. The commit that adds it is pushed to GitHub before the first on-time download, and a tag marks it (`prereg-v6-backcast-addendum`). Drafted by Claude for the author.
+Written **12 November 2026**, before any BTS on-time file for a month earlier than January 2024 has been downloaded, and so before any outcome of the backcast exists. It amends `PREREGISTRATION_V6_BACKCAST.md`, which is not edited. Where the two differ, this document governs. The commit that adds it is pushed to GitHub before the first on-time download, and a tag marks it (`prereg-v6-backcast-addendum`).
 
 ## 1. What was wrong
 

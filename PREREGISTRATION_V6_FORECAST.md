@@ -1,6 +1,6 @@
 # Pre-registration: v6 forecasts, what a late buyer can know and a sales rule for it
 
-Written **12 November 2026**, before any weather forecast was joined to a connection and before any forecast archive was downloaded. It is a separate document. The commit that adds it is pushed to GitHub before the first such download, and a tag marks it (`prereg-v6-forecast`). Drafted by Claude for the author.
+Written **12 November 2026**, before any weather forecast was joined to a connection and before any forecast archive was downloaded. It is a separate document. The commit that adds it is pushed to GitHub before the first such download, and a tag marks it (`prereg-v6-forecast`).
 
 ## 1. The question
 

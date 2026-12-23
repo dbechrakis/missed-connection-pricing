@@ -1,6 +1,6 @@
 # Pre-registration: v5.2, the self-transfer cover with a price loading, on December 2026 to February 2027
 
-Written **10 November 2026**, when no BTS file after August 2026 had been published. It is a separate document; every earlier pre-registration is unchanged. The commit that adds it is pushed to GitHub before the frozen prices are computed, and those are committed before any of the test window exists. Drafted by Claude for the author.
+Written **10 November 2026**, when no BTS file after August 2026 had been published. It is a separate document; every earlier pre-registration is unchanged. The commit that adds it is pushed to GitHub before the frozen prices are computed, and those are committed before any of the test window exists.
 
 ## 1. Why a loading
 

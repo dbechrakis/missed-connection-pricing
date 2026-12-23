@@ -1,6 +1,6 @@
 # Pre-registration: v6 schedule structure, do three features of the timetable earn a place in the booking-time model?
 
-Written **13 November 2026**, before any of the three features below was built or joined to a connection. It is a separate document. The commit that adds it is pushed to GitHub before the features are built, and a tag marks it (`prereg-v6-schedule`). Drafted by Claude for the author. It is the optional item 2 of `docs/season2-plan.md`, time-boxed to one session.
+Written **13 November 2026**, before any of the three features below was built or joined to a connection. It is a separate document. The commit that adds it is pushed to GitHub before the features are built, and a tag marks it (`prereg-v6-schedule`). It is the optional item 2 of `docs/season2-plan.md`, time-boxed to one session.
 
 ## 1. The question
 

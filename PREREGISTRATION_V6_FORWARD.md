@@ -1,6 +1,6 @@
 # Pre-registration: v6, the gap cover with a seasonal price, on March to August 2027
 
-Written **12 November 2026**, before any BTS month after August 2026 exists in this project. It is a separate document. No earlier pre-registration is edited. The commit that adds it is pushed to GitHub before any such month is ingested, and a tag marks it (`prereg-v6-forward`). Drafted by Claude for the author.
+Written **12 November 2026**, before any BTS month after August 2026 exists in this project. It is a separate document. No earlier pre-registration is edited. The commit that adds it is pushed to GitHub before any such month is ingested, and a tag marks it (`prereg-v6-forward`).
 
 ## 1. Why a seasonal price
 

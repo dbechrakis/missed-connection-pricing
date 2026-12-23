@@ -1,6 +1,6 @@
 # Pre-registration: v6 coding audit, did airlines change how they code delays once a code decided who pays for the hotel?
 
-Written **12 November 2026**, before any BTS on-time file for a month earlier than January 2024 has been downloaded, and before any FAA advisory has been read. It is a separate document. The commit that adds it is pushed to GitHub before the first such download, and a tag marks it (`prereg-v6-coding`). Drafted by Claude for the author.
+Written **12 November 2026**, before any BTS on-time file for a month earlier than January 2024 has been downloaded, and before any FAA advisory has been read. It is a separate document. The commit that adds it is pushed to GitHub before the first such download, and a tag marks it (`prereg-v6-coding`).
 
 ## 1. The question
 

@@ -1,6 +1,6 @@
 # Addendum 1 to the hub-level forward pre-registration: how the expectations are graded
 
-Written **15 November 2026**, before any BTS month after August 2026 exists in this project and before any month of the 2027 windows has been ingested, built or scored. It amends `PREREGISTRATION_V7_HUB_SEASON.md`, which is not edited. Every expectation, band, window and rule of that document stands. The commit that adds this one is pushed to GitHub before any such month is ingested, and a tag marks it (`prereg-v7-hub-season-addendum`). It follows an independent review of the first document by a second model, which found that the grading rule left six points open. Drafted by Claude for the author, on the author's instruction.
+Written **15 November 2026**, before any BTS month after August 2026 exists in this project and before any month of the 2027 windows has been ingested, built or scored. It amends `PREREGISTRATION_V7_HUB_SEASON.md`, which is not edited. Every expectation, band, window and rule of that document stands. The commit that adds this one is pushed to GitHub before any such month is ingested, and a tag marks it (`prereg-v7-hub-season-addendum`). It follows an independent review of the first document by a second model, which found that the grading rule left six points open.
 
 ## 1. What is made exact
 

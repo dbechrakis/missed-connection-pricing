@@ -1251,3 +1251,5 @@ Written after the backcast and the calendar of 7G were read, so **none of this i
 ## Author names in the commit history, 2026-12-23
 
 The author names in the history of `main` were cleaned on this day, so every commit id from the first changed commit on is new. The files, the order and the dates of every commit are the same, which was checked commit by commit before the change. Commit ids quoted in this repository are the original ones, up to `eb21a36`. They still open on GitHub through the tags and the pull requests, which also keep the original push times.
+
+On the same day one sentence was removed from the opening paragraph of 11 pre-registrations (v5 to v7). It named the AI tool that helped draft the document. No rule, threshold, window or date changed. The original texts are at the `prereg-` tags, so the difference can be checked.
