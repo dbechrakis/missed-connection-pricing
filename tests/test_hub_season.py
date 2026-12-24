@@ -115,7 +115,7 @@ def test_the_committed_development_results_cover_the_three_numpy_candidates():
 
 
 def _section_7o() -> str:
-    text = (ROOT / "VALIDATION.md").read_text(encoding="utf-8")
+    text = (ROOT / "docs" / "archive" / "VALIDATION.md").read_text(encoding="utf-8")
     return text[text.index("### 7O."):]
 
 
@@ -153,7 +153,7 @@ def test_the_numbers_of_7o_match_the_results_files():
 
 
 def test_the_readme_sentence_about_the_hub_season_matches_7o():
-    readme = (ROOT / "README.md").read_text(encoding="utf-8") + (ROOT / "DETAILS.md").read_text(encoding="utf-8")
+    readme = (ROOT / "README.md").read_text(encoding="utf-8") + (ROOT / "docs" / "archive" / "DETAILS.md").read_text(encoding="utf-8")
     e = _load("hub_season_dev.json")["verdicts"]["hier_vs_pooled"]
     assert f"in {e['folds_won']} of {e['folds']} years" in readme and "A season by hub did not beat one calendar" in readme
 

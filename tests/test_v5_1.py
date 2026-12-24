@@ -67,7 +67,7 @@ def test_the_frozen_prices_are_the_ones_recorded_before_the_window_exists():
     import json
     digest = hashlib.sha256((ROOT / "models" / "v5_1_prices.json").read_bytes()).hexdigest()
     assert digest == "ac3b9e0ca54454821e972233fe1d8f511160c5a90c82b08fff69dde6201dac19"
-    assert digest in (ROOT / "VALIDATION.md").read_text(encoding="utf-8")
+    assert digest in (ROOT / "docs" / "archive" / "VALIDATION.md").read_text(encoding="utf-8")
     frozen = json.loads((ROOT / "models" / "v5_1_prices.json").read_text())
     chosen = json.loads((ROOT / "results" / "v5_1_selection.json").read_text())["chosen"]
     assert frozen["candidate"] == chosen and set(frozen["months"]) == {"2026-09", "2026-10", "2026-11"}

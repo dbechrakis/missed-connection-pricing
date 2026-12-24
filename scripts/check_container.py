@@ -81,7 +81,7 @@ def main(base: str) -> int:
     if health.get("model_sha256") != live.model_info["artifact_sha256"]:
         errors.append(f"/health reports model {health.get('model_sha256')}, expected {live.model_info['artifact_sha256']}")
     status, model = get(base, "/model")
-    validation = (ROOT / "VALIDATION.md").read_text(encoding="utf-8")
+    validation = (ROOT / "docs" / "archive" / "VALIDATION.md").read_text(encoding="utf-8")
     for name, h in model.get("artefact_sha256", {}).items():
         if not h or h not in validation:
             errors.append(f"/model reports {name} hash {h}, not the one frozen in VALIDATION.md")

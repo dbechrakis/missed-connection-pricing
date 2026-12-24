@@ -1,6 +1,6 @@
 # Method
 
-How a connection becomes a price, and how we know the price is any good. This page describes *what* is done. Why each choice was made, and what each one costs, is in [`decisions.md`](decisions.md); the evidence is in [`../VALIDATION.md`](../VALIDATION.md).
+How a connection becomes a price, and how we know the price is any good. This page describes *what* is done. Why each choice was made, and what each one costs, is in the [decision log](archive/decisions.md). The evidence is in [how it was tested](../VALIDATION.md).
 
 ```
 BTS On-Time flights ──► synthetic connections + "missed" label ─┐
@@ -47,7 +47,7 @@ A price is quoted weeks before the flight, so only the schedule and *history tha
 
 - **Baseline:** the weighted miss rate per hub × 15-minute slack bucket.
 - **Logistic regression** and **histogram gradient boosting** on the features above. Boosting is used.
-- **Calibration:** a price multiplies a probability by money, so ranking is not enough. The probability is recalibrated with isotonic regression. **v1** fits it once on April to June 2025. **v2** re-fits it each month on the last six months of outcomes that were already known (walk-forward), and adds a `month` term that two years of data allow. The monthly re-fit uses every outcome up to the end of the previous month; a real booking is made weeks before the flight, so `VALIDATION.md` Part 4 tests the same policy with a lag.
+- **Calibration:** a price multiplies a probability by money, so ranking is not enough. The probability is recalibrated with isotonic regression. **v1** fits it once on April to June 2025. **v2** re-fits it each month on the last six months of outcomes that were already known (walk-forward), and adds a `month` term that two years of data allow. The monthly re-fit uses every outcome up to the end of the previous month; a real booking is made weeks before the flight, so Part 4 of the [full test record](archive/VALIDATION.md) tests the same policy with a lag.
 
 ## 6. Severity, price and decision
 

@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def test_the_frozen_prices_are_the_ones_recorded_before_the_window_exists():
     digest = hashlib.sha256((ROOT / "models" / "v5_2_prices.json").read_bytes()).hexdigest()
     assert digest == "56180af9135ae112c9ab97a7d78bf8e6d0c63ea59f0dbeb4943321895ace697b"
-    assert digest in (ROOT / "VALIDATION.md").read_text(encoding="utf-8")
+    assert digest in (ROOT / "docs" / "archive" / "VALIDATION.md").read_text(encoding="utf-8")
     frozen = json.loads((ROOT / "models" / "v5_2_prices.json").read_text())
     assert frozen["lambda"] == v5_2.LAMBDA == 1.16 and frozen["k"] == 1000 and frozen["table"]["fitted_on"] == ["2024-01", "2026-08"]
 

@@ -1,4 +1,4 @@
-> The full technical write-up. It was the README until 2026-12-14 and moved here so the README can stay short. Nothing was removed.
+> The full technical write-up. It was the README until 2026-12-14. Nothing was removed. The short versions are the [front page](../../README.md), the [decision memo](../decision-memo.md) and [how it was tested](../../VALIDATION.md).
 
 # Missed-connection protection pricing
 
@@ -7,24 +7,24 @@
 | If you have | Read |
 | --- | --- |
 | **30 seconds** | the four lines below, then the [live demo](https://dbechrakis.github.io/missed-connection-pricing/) |
-| **5 minutes** | the [one-page decision memo](docs/decision-memo.md) |
-| **30 minutes** | the [limits table](#what-this-does-not-show), then [`VALIDATION.md`](VALIDATION.md) Part 5 and the [scoreboard](SCOREBOARD.md) |
-| **An agency's view** | [what only the agency can supply](docs/agency-inputs.md), the [experiment plan](docs/experiment-plan.md) and the [demand survey](docs/survey-instrument.md) |
+| **5 minutes** | the [one-page decision memo](decision-memo.md) |
+| **30 minutes** | the [limits table](#what-this-does-not-show), then [`VALIDATION.md`](VALIDATION.md) Part 5 and the [scoreboard](../../SCOREBOARD.md) |
+| **An agency's view** | [what only the agency can supply](agency-inputs.md), the [experiment plan](../experiment-plan.md) and the [demand survey](../survey-instrument.md) |
 
-**The decision, in four lines** ([one-page memo](docs/decision-memo.md)):
+**The decision, in four lines** ([one-page memo](decision-memo.md)):
 
 1. **Price per connection, never one flat price.** Prices fixed before the test ran a **60.5%** loss ratio on 37.1 million unseen connections from January to August 2026 (95% interval 55.4% to 66.1%), against a 65% target. A flat price would have run 117% if buyers favour risky connections.
 2. **Refuse to sell where the price is too large a share of the fare.** Under an assumed 10% price cap, fewer than half of the connections under about 60 minutes can be priced within the cap at DEN, CLT, DFW and ORD (Atlanta has no such limit). At a 5% cap that line moves to 75 to 105 minutes. It comes from the assumed cap and costs, not from the data.
-3. **Airlines already pay for much of this, so the product worth building covers the gap they leave.** That is the hotel night after a weather or air-traffic disruption. It carries a correlated weather risk the margin must absorb, and is [pre-registered](preregistrations/PREREGISTRATION_2026H2_V3.md) and is judged on September to November 2026.
-4. **As it would be sold in 2024 to 2026, the cover lost money in bad months, and a price loading helps but does not fix it (the 2019 to 2023 backcast repeated it in three of four ways of fitting the model and not in the pre-registered one, see round four).** Over 26 backtest months it ran a 75% loss ratio against a 65% target. A price loading refitted each month on earlier months only cut that to 70% over 19 out-of-sample months (from 78% on the same months); its frozen value, 1.16, is pre-registered as [v4](preregistrations/PREREGISTRATION_2026H2_V4.md) and has no out-of-sample result yet. Weather moves whole months at once, so the rest needs an exposure cap, not a price.
+3. **Airlines already pay for much of this, so the product worth building covers the gap they leave.** That is the hotel night after a weather or air-traffic disruption. It carries a correlated weather risk the margin must absorb, and is [pre-registered](../../preregistrations/PREREGISTRATION_2026H2_V3.md) and is judged on September to November 2026.
+4. **As it would be sold in 2024 to 2026, the cover lost money in bad months, and a price loading helps but does not fix it (the 2019 to 2023 backcast repeated it in three of four ways of fitting the model and not in the pre-registered one, see round four).** Over 26 backtest months it ran a 75% loss ratio against a 65% target. A price loading refitted each month on earlier months only cut that to 70% over 19 out-of-sample months (from 78% on the same months); its frozen value, 1.16, is pre-registered as [v4](../../preregistrations/PREREGISTRATION_2026H2_V4.md) and has no out-of-sample result yet. Weather moves whole months at once, so the rest needs an exposure cap, not a price.
 
-**[Try the live demo](https://dbechrakis.github.io/missed-connection-pricing/)** · [Decision memo](docs/decision-memo.md) · [Product brief](docs/product-brief.md) · [Method](docs/method.md) · [Validation](VALIDATION.md) · [Decision log](docs/decisions.md)
+**[Try the live demo](https://dbechrakis.github.io/missed-connection-pricing/)** · [Decision memo](decision-memo.md) · [Product brief](product-brief.md) · [Method](../method.md) · [Validation](VALIDATION.md) · [Decision log](decisions.md)
 
 **Production.** The model runs live at [missed-connection-api.orangepond-baf85580.germanywestcentral.azurecontainerapps.io](https://missed-connection-api.orangepond-baf85580.germanywestcentral.azurecontainerapps.io/docs). The first call after an idle spell takes a few seconds to start.
 `curl "https://missed-connection-api.orangepond-baf85580.germanywestcentral.azurecontainerapps.io/v2/quote-live?hub=ORD&airline=UA&connection_minutes=75"`
 - **Serving:** FastAPI in a non-root, read-only container on Azure Container Apps, scale 0 to 1. Each request runs the frozen v1 model's `predict_proba`.
 - **Registry:** MLflow in Unity Catalog on Databricks Free Edition, model `workspace.models.missed_connection_pmiss`, alias `@champion`. The registered file is the frozen one, byte for byte, and `/health` reports its hash and registry version.
-- **CD:** a `v*` tag runs [`release.yml`](.github/workflows/release.yml). It fetches `@champion` and refuses a file whose hash differs, builds and checks the image, pushes it to ghcr.io, deploys through OIDC with no stored Azure key, and ends with a live smoke test ([diagram](docs/architecture-cloud.md)).
+- **CD:** a `v*` tag runs [`release.yml`](../../.github/workflows/release.yml). It fetches `@champion` and refuses a file whose hash differs, builds and checks the image, pushes it to ghcr.io, deploys through OIDC with no stored Azure key, and ends with a live smoke test ([diagram](architecture-cloud.md)).
 - **Cost:** €0. The app stays inside the Container Apps free monthly grant and scales to zero. It is checked in Azure Cost Management, under Cost analysis for the subscription, with a budget alert.
 
 How much should an online travel agency charge to protect a connection, and on which connections should it not offer protection at all? This repository answers with a price table by hub, airline and connection time, and an offer rule, built only from public data, with a validation designed so the answer cannot be flattered.
@@ -37,19 +37,19 @@ An audit of the assumptions above changed the product question ([`VALIDATION.md`
 
 - **Airlines already pay for most of what v1 insures.** US airlines commit to a hotel when an overnight disruption is their fault. BTS delay causes say the airline caused 27.5% of missed connections, and late-arriving aircraft caused another 31.9%. So **40.6% to 72.5%** of misses fall in a gap nobody covers, depending on whether late aircraft count as the airline's fault.
 - **v3 pays only in that gap:** the official GSA hotel-and-meals rate for the hub and month, when the connection is missed, the next flight is the next day, and BTS does not code the inbound problem to the airline. Every condition can be checked from public data. [Try it in the demo](https://dbechrakis.github.io/missed-connection-pricing/#gap-cover).
-- **Costs and the cap are now sourced.** A night costs $198 to $295 by hub and year (GSA), so the $180 assumption was 9 to 39% too low. The cap is 5% of fare, below what comprehensive travel insurance costs (about 4 to 10% of trip cost; [what the market evidence does and does not support](docs/market-evidence.md)).
+- **Costs and the cap are now sourced.** A night costs $198 to $295 by hub and year (GSA), so the $180 assumption was 9 to 39% too low. The cap is 5% of fare, below what comprehensive travel insurance costs (about 4 to 10% of trip cost; [what the market evidence does and does not support](market-evidence.md)).
 - **Connections follow how tickets are sold.** A Charlotte passenger on American often flies a PSA or Piedmont regional flight. Pairing by marketing airline doubles the population to 115.8 million connections in 2025.
 - **What the data says about the gap cover:** whole months come in 20 to 40% above or below the price, and no model choice removes it: no month term, no recalibration, no training on overnight connections only, and refitting the model eight times on resampled training data moves the pooled result by about 0.01. This is a correlated weather and air-traffic risk, carried by the margin and not by the model. On March to August 2026, outside its training data, v3 ran at **1.12** × target. Offering it only where the price is under 5% of fare reaches 39% of overnight-risk connections, which run 9% worse (the winner's curse of selecting on a low estimate). **Sold that way, the cover would have lost money in the worst months:** over 26 backtest months, a 75% realized loss ratio against the 65% target, 6 of 26 months above 100%, 28 of 114 weeks above 100%, worst week 248%, before any commission or handling cost.
-- **Pre-registered** before September to December 2026 existed and judged on September to November, with six falsifiable expectations and everything seen beforehand disclosed: [`PREREGISTRATION_2026H2_V3.md`](preregistrations/PREREGISTRATION_2026H2_V3.md). A weekly workflow opens an issue as each month is published.
+- **Pre-registered** before September to December 2026 existed and judged on September to November, with six falsifiable expectations and everything seen beforehand disclosed: [`PREREGISTRATION_2026H2_V3.md`](../../preregistrations/PREREGISTRATION_2026H2_V3.md). A weekly workflow opens an issue as each month is published.
 
 ## Round three: self-transfers, pre-registered and failed on the headline (v5)
 
-The brief named separate tickets as the case where protection matters most, because no airline owes anything across two tickets. [`PREREGISTRATION_V5_SELF_TRANSFER.md`](preregistrations/PREREGISTRATION_V5_SELF_TRANSFER.md) fixed the design before any cross-airline pairing was built: pairings of two different marketing networks at the five hubs, 90 to 300 minute gaps, a miss on any cause with a 90-minute self-transfer minimum, a payout of the DB1B nonstop onward fare plus a GSA night when no later flight exists, and a cell table. January to August 2026 was read once.
+The brief named separate tickets as the case where protection matters most, because no airline owes anything across two tickets. [`PREREGISTRATION_V5_SELF_TRANSFER.md`](../../preregistrations/PREREGISTRATION_V5_SELF_TRANSFER.md) fixed the design before any cross-airline pairing was built: pairings of two different marketing networks at the five hubs, 90 to 300 minute gaps, a miss on any cause with a 90-minute self-transfer minimum, a payout of the DB1B nonstop onward fare plus a GSA night when no later flight exists, and a cell table. January to August 2026 was read once.
 
 - **The price is not right on average.** The table paid out **1.16** times its expected cost on 3.2 million 2026 pairings [1.05, 1.28], a 75% loss ratio against 65%. The pre-registered band was 0.85 to 1.15, so **S1 failed** and the cover is not priced as it stands. The level rose from 2024 to 2026, as for v3.
 - **The other four held:** a quarter of misses follow a cancellation or diversion, risk falls steeply with the gap (about 25% at 90 minutes against 5% to 8% at 165), months vary with a standard deviation of 0.17, and the cap selects slightly worse risk.
 - **What it would cost:** a median $85 at 90 to 104 minutes (19% of the two-ticket fare) and $19 over all gaps, against a $226 median payout.
-- **The repair is pre-registered, and the development data already says it is not enough.** [`PREREGISTRATION_V5_1_LEVEL.md`](preregistrations/PREREGISTRATION_V5_1_LEVEL.md) refits the table on every month published when a cover is sold and chose, by a rule fixed in advance, among five level corrections. It chose none, because none helped: on 14 development months every candidate still paid out 1.12 to 1.16 times its price, since a level learned five months late trails a level that keeps rising. Its prices for September to November 2026 are frozen and are read once when November is published. The next repair, a loading of 1.16 on the price as v4 used for the gap cover, is pre-registered in [`PREREGISTRATION_V5_2_LOADING.md`](preregistrations/PREREGISTRATION_V5_2_LOADING.md) and frozen for December 2026 to February 2027, the storm season. On development months a loading re-estimated from earlier months brought 1.154 to 1.005 out of sample.
+- **The repair is pre-registered, and the development data already says it is not enough.** [`PREREGISTRATION_V5_1_LEVEL.md`](../../preregistrations/PREREGISTRATION_V5_1_LEVEL.md) refits the table on every month published when a cover is sold and chose, by a rule fixed in advance, among five level corrections. It chose none, because none helped: on 14 development months every candidate still paid out 1.12 to 1.16 times its price, since a level learned five months late trails a level that keeps rising. Its prices for September to November 2026 are frozen and are read once when November is published. The next repair, a loading of 1.16 on the price as v4 used for the gap cover, is pre-registered in [`PREREGISTRATION_V5_2_LOADING.md`](../../preregistrations/PREREGISTRATION_V5_2_LOADING.md) and frozen for December 2026 to February 2027, the storm season. On development months a loading re-estimated from earlier months brought 1.154 to 1.005 out of sample.
 - **The definition of a miss matters as much as the model:** with a 120-minute minimum the same procedure lands at 1.05, with 60 at 1.23. [`VALIDATION.md`](VALIDATION.md) Part 6 has every number.
 
 **For the read in February 2027.** Besides the four tests the scheduled job runs, v5.1 needs two commands once September to November are published:
@@ -81,14 +81,14 @@ Season 1 answered "is the price right on average?" on 32 months. Season 2 took s
 
 ## What this does **not** show
 
-These are limits, not footnotes. Of the 14 limits this project started with, **5 are closed**, **8 are reduced** to one named input only an agency can supply or to a test that is under way, and **1 is open** because it needs customers. Each row says what was found and what closes the rest; the inputs are collected in [`docs/agency-inputs.md`](docs/agency-inputs.md) and the work is in [`VALIDATION.md`](VALIDATION.md) Part 5.
+These are limits, not footnotes. Of the 14 limits this project started with, **5 are closed**, **8 are reduced** to one named input only an agency can supply or to a test that is under way, and **1 is open** because it needs customers. Each row says what was found and what closes the rest; the inputs are collected in [`docs/agency-inputs.md`](agency-inputs.md) and the work is in [`VALIDATION.md`](VALIDATION.md) Part 5.
 
 | # | Limit | Status | What was found | What closes the rest |
 | --- | --- | --- | --- | --- |
 | 1 | The connections are synthetic | **Reduced** | 97.7% of real hub-connecting passengers (DB1B ticket sample) are on a route we model. Pairings without a ticket-sample route miss at 9.15% against 9.23%: no bias. Across five stylised ways travellers might choose connections the sold loss ratio stays between 72.5% and 74.6%; only reach moves (9% to 67%) | Which passengers actually connected: the agency's itineraries |
 | 2 | The minimum connection time is assumed (45 minutes) | **Reduced** | Prices set for 45 pay out 0.90× the expected amount at a true 35 and 1.57× at 60. The model now takes the minimum as an input, unretrained: 1.11×, 1.12×, 1.13× at 35, 45, 60 (demo selector) | Each airline's real minimum, and whether it is the right definition of a miss: the agency |
 | 3 | Costs, the 65% target and the price cap are assumptions | **Reduced** | Hotel and meals from GSA ($198 to $295 a night). Cap 5%, below the 4 to 10% of trip cost that travel insurance charges. Grid of 3 to 10% × 55 to 75%: 15% to 67% of overnight-risk connections offered. As sold the loss ratio is 75% | The agency's expense ratio and target |
-| 4 | Demand is untested | **Open** | Not closable from data. The experiment's analysis and decision rule ([`docs/experiment-plan.md`](docs/experiment-plan.md)) and a stated-demand survey ([instrument](docs/survey-instrument.md), [pre-registered](PREREGISTRATION_SURVEY.md), [fielding steps](docs/survey-fielding.md)) are written and checked on simulated answers; the survey can rule the idea out cheaply, not prove it. At $10.01 a policy and a 75% loss ratio, margin is $2.52 a policy before expenses and $0.52 at 20% | The pricing experiment |
+| 4 | Demand is untested | **Open** | Not closable from data. The experiment's analysis and decision rule ([`docs/experiment-plan.md`](../experiment-plan.md)) and a stated-demand survey ([instrument](../survey-instrument.md), [pre-registered](../../PREREGISTRATION_SURVEY.md), [fielding steps](../survey-fielding.md)) are written and checked on simulated answers; the survey can rule the idea out cheaply, not prove it. At $10.01 a policy and a 75% loss ratio, margin is $2.52 a policy before expenses and $0.52 at 20% | The pricing experiment |
 | 5 | Severity is a lower bound | **Closed** | v3 pays the government per-diem rate when the next flight is the next day: the benefit is defined by the schedule, so seat availability does not enter | — |
 | 6 | No seasonal price | **Closed** | Tested: a month term, recalibration and overnight-only training do not remove the swings. Over 26 backtest months the monthly ratio has a standard deviation of 0.24: weather. The payout does move by month (GSA) | — |
 | 7 | Hubs are not equally well priced | **Reduced** | Chicago ran 0.92 in 2024, 1.18 in 2025 and 1.23 in 2026: a drift, not a standing gap. Its long-connection misses are 50% weather and air-traffic coded | The pre-registered per-hub arm of the v3 test |
@@ -100,7 +100,7 @@ These are limits, not footnotes. Of the 14 limits this project started with, **5
 | 13 | An onward flight cancelled by the airline is not covered | **Reduced** | Onward flights cancelled for weather, air traffic or security would add 20.7% to the events the cover pays (Dallas 32%, Denver 9%). Airline-coded ones are the airline's to pay | A product decision: sell the trigger or not |
 | 14 | The loss ratio realizes the miss event, not what a miss cost | **Closed** | In v3 the cost of a claim is the benefit the cover is defined to pay, not an estimate of someone's loss | — |
 
-**Found while closing these, and not closed:** sold only where the price fits the 5% cap, the cover would have shown a 75% realized loss ratio against the 65% target, 6 of 26 months above 100%, 28 of 114 weeks above 100%, worst week 248%, before any commission or handling cost. The cap selects connections the model under-prices. A loading on the price, refitted each month on earlier months only (1.00 to 1.23, 1.13 on average), moved the sold loss ratio from 77.8% to 70.4% over 19 out-of-sample months. The pre-registered v4 freezes it at 1.16, fitted on all 26 months, so 1.16 itself is first judged on September to November 2026. That is not enough to reach 65%, and it does not remove bad weeks ([`VALIDATION.md`](VALIDATION.md) 5L, [`PREREGISTRATION_2026H2_V4.md`](preregistrations/PREREGISTRATION_2026H2_V4.md)).
+**Found while closing these, and not closed:** sold only where the price fits the 5% cap, the cover would have shown a 75% realized loss ratio against the 65% target, 6 of 26 months above 100%, 28 of 114 weeks above 100%, worst week 248%, before any commission or handling cost. The cap selects connections the model under-prices. A loading on the price, refitted each month on earlier months only (1.00 to 1.23, 1.13 on average), moved the sold loss ratio from 77.8% to 70.4% over 19 out-of-sample months. The pre-registered v4 freezes it at 1.16, fitted on all 26 months, so 1.16 itself is first judged on September to November 2026. That is not enough to reach 65%, and it does not remove bad weeks ([`VALIDATION.md`](VALIDATION.md) 5L, [`PREREGISTRATION_2026H2_V4.md`](../../preregistrations/PREREGISTRATION_2026H2_V4.md)).
 
 **Also not covered, and outside the 14 limits** (added 9 November 2026 after an external review):
 
@@ -110,9 +110,9 @@ These are limits, not footnotes. Of the 14 limits this project started with, **5
 
 ## How it was validated
 
-**[Scoreboard](SCOREBOARD.md):** every pre-registered entry (62 across fourteen documents) and its status. 57 are predictions, each graded by a rule written before the result was read. The other 5 make no prediction and are reported either way. 17 are graded, 9 passed and 8 failed: the five self-transfer predictions (one failed), the two forecast predictions (both passed), the coding audit's placebo (failed), eight of the backcast's ten (three passed, five failed) and the schedule test (failed). 4 are reported without a prediction and 41 are pending. **What the graded ones prove:** their data was already public when the rules were written, and their tags were added after the read, so that the rule came first rests on the author's commits. Of the pending ones, 40 are on months that BTS had not published when they were written. The other is C2, which stays ungraded because the placebo it depends on failed.
+**[Scoreboard](../../SCOREBOARD.md):** every pre-registered entry (62 across fourteen documents) and its status. 57 are predictions, each graded by a rule written before the result was read. The other 5 make no prediction and are reported either way. 17 are graded, 9 passed and 8 failed: the five self-transfer predictions (one failed), the two forecast predictions (both passed), the coding audit's placebo (failed), eight of the backcast's ten (three passed, five failed) and the schedule test (failed). 4 are reported without a prediction and 41 are pending. **What the graded ones prove:** their data was already public when the rules were written, and their tags were added after the read, so that the rule came first rests on the author's commits. Of the pending ones, 40 are on months that BTS had not published when they were written. The other is C2, which stays ungraded because the placebo it depends on failed.
 
-Prices are set from information up to the booking, then scored on months the model has never seen. Every test was **pre-registered**: the protocol, the frozen model hashes and the list of what may not change afterwards were committed *locally* before the window was read. They reached GitHub together with the results, so the commit times are the author's own and cannot be independently checked; the two model files are in the repository so the frozen hashes can be verified. The next test (BTS data for September to December 2026, not yet published) has its protocol, frozen hashes and falsifiable expectations in [`PREREGISTRATION_2026H2.md`](preregistrations/PREREGISTRATION_2026H2.md), written and tagged before the data exists.
+Prices are set from information up to the booking, then scored on months the model has never seen. Every test was **pre-registered**: the protocol, the frozen model hashes and the list of what may not change afterwards were committed *locally* before the window was read. They reached GitHub together with the results, so the commit times are the author's own and cannot be independently checked; the two model files are in the repository so the frozen hashes can be verified. The next test (BTS data for September to December 2026, not yet published) has its protocol, frozen hashes and falsifiable expectations in [`PREREGISTRATION_2026H2.md`](../../preregistrations/PREREGISTRATION_2026H2.md), written and tagged before the data exists.
 
 | Window | Role | Result |
 | --- | --- | --- |
@@ -130,23 +130,23 @@ What did not go as hoped is written up in [`VALIDATION.md`](VALIDATION.md): v2 d
 
 **1. The risk is real and steep.** About 21% of 45 to 59 minute connections are missed, against about 3% at 210 minutes or more. Price follows risk: about eight times as much for the tightest connections.
 
-![Miss rate falls steeply with connection time](docs/figures/miss_by_slack.png)
+![Miss rate falls steeply with connection time](../figures/miss_by_slack.png)
 
 **2. Pricing per connection holds up on data it never saw.** Realized ÷ target loss ratio by hub on January to August 2026 (1.0 is on target). The 2024 baseline under-prices; the two final versions land within about 7% of target overall.
 
-![2026 holdout by hub](docs/figures/holdout_by_hub.png)
+![2026 holdout by hub](../figures/holdout_by_hub.png)
 
-By connection time, v1 as shipped follows what happened most closely (its predictions are on average 6% from the observed rate), while v2 with monthly recalibration gets the overall level right but is about 12% off by connection time, too high for long connections ([`notebooks/02_model.py`](notebooks/02_model.py)):
+By connection time, v1 as shipped follows what happened most closely (its predictions are on average 6% from the observed rate), while v2 with monthly recalibration gets the overall level right but is about 12% off by connection time, too high for long connections ([`notebooks/02_model.py`](../../notebooks/02_model.py)):
 
-![2026 holdout, predicted against observed by connection time](docs/figures/holdout_by_slack.png)
+![2026 holdout, predicted against observed by connection time](../figures/holdout_by_slack.png)
 
 **3. Why not one price?** If buyers lean toward the connections the model already rates as risky (θ rises), a flat price drifts to 2.7× the target while the per-connection price barely moves. At θ = 0 (buyers ignore risk) a flat price is about as good. This test is deliberately generous to tiering: a calibrated model cannot lose to selection on its own probability. The harder case, buyers who know something the model does not, is simulated in the fourth picture.
 
-![Loss ratio against buyer self-selection](docs/figures/holdout_vs_selection.png)
+![Loss ratio against buyer self-selection](../figures/holdout_vs_selection.png)
 
-**4. What if buyers know more than the model?** Give every connection a hidden risk factor that buyers can see and the price cannot (spread κ, on a log scale), and let buyers favour risky connections with strength θ. Pricing per connection then runs at **exp(θκ²) × target** whatever the data (simulated on our real risk distribution to confirm), while a flat price suffers that *and* the selection on visible risk. At θ = 1: κ = 0.25 gives 1.06 (per connection) against 1.98 (flat); κ = 0.5 gives 1.27 against 2.36. κ cannot be measured from public data; the model's own errors by month and by hub put a floor of about 0.12 to 0.14 on it (about 2% exposure at θ = 1). So per-connection pricing is never worse than a flat price, but it is not immune; how exposed it is depends on something only an experiment can measure ([`mcp.selection`](src/mcp/selection.py), exploratory).
+**4. What if buyers know more than the model?** Give every connection a hidden risk factor that buyers can see and the price cannot (spread κ, on a log scale), and let buyers favour risky connections with strength θ. Pricing per connection then runs at **exp(θκ²) × target** whatever the data (simulated on our real risk distribution to confirm), while a flat price suffers that *and* the selection on visible risk. At θ = 1: κ = 0.25 gives 1.06 (per connection) against 1.98 (flat); κ = 0.5 gives 1.27 against 2.36. κ cannot be measured from public data; the model's own errors by month and by hub put a floor of about 0.12 to 0.14 on it (about 2% exposure at θ = 1). So per-connection pricing is never worse than a flat price, but it is not immune; how exposed it is depends on something only an experiment can measure ([`mcp.selection`](../../src/mcp/selection.py), exploratory).
 
-![Selection on information the price does not have](docs/figures/selection_private_info.png)
+![Selection on information the price does not have](../figures/selection_private_info.png)
 
 | Jan to Aug 2026, θ = 0 | Loss ratio (target 65%) | 95% interval |
 | --- | --- | --- |
@@ -230,7 +230,7 @@ python -m mcp.economics                             # what attach rate the cover
 
 The price is quoted at booking, so it can only use what is known then. The spec's open question: how much would day-of information improve things, and does it justify a second product, an alert to the traveller? With the alert placed one hour before the inbound flight's scheduled arrival, knowing how late that flight left cuts the booking-time model's Brier error by **44%** and lets an alert on the riskiest 5% of connections catch **52%** of misses at **75%** precision (booking-time information: 19% at 28%). Hub weather adds under 1%, most likely because a delayed flight already carries it. A first version of this analysis leaked each flight's final delay and overstated the value (52% instead of 44%); it is corrected and both are reported in [`VALIDATION.md`](VALIDATION.md) 4H. It does **not** show that an alert would help anyone: that depends on whether a traveller can act in that hour and on what a real-time feed costs.
 
-![What day-of information adds](docs/figures/voi.png)
+![What day-of information adds](../figures/voi.png)
 
 </details>
 
@@ -254,7 +254,7 @@ python -m mcp.monitor --month 2026-08                                           
 |---|---|
 | Serving | FastAPI in a non-root, read-only container on Azure Container Apps, scaling from 0 to 1. Each request runs the frozen model |
 | Registry | MLflow on Databricks Free Edition, alias `@champion`. `/health` reports the model's hash |
-| Deployment | A `v*` tag fetches `@champion`, refuses a file whose hash differs, deploys through OIDC with no stored Azure key and ends with a live smoke test ([`release.yml`](.github/workflows/release.yml)) |
+| Deployment | A `v*` tag fetches `@champion`, refuses a file whose hash differs, deploys through OIDC with no stored Azure key and ends with a live smoke test ([`release.yml`](../../.github/workflows/release.yml)) |
 | Cost | €0, inside the Container Apps free grant, with a budget alert |
 
 ```bash
@@ -272,13 +272,13 @@ config/         pricing.yaml (assumptions, frozen), guards.yaml (price floor), c
 site/           the static demo (index.html + prices.js), published to GitHub Pages
 tests/          label logic, leakage, pricing maths, validation accounting, guards on the test windows
 notebooks/      01_eda.py, 02_model.py, 03_pricing.py (cells run as scripts or as notebooks; 02 and 03 read only the published results)
-docs/           method.md, product-brief.md, decisions.md, figures/
+docs/           decision-memo.md, product-brief.md, method.md, experiment-plan.md, the survey, figures/, archive/ (the long documents)
 results/        every number quoted above, as JSON/CSV produced by the code
-VALIDATION.md   the pre-registered protocols and results, including what went wrong
+VALIDATION.md   how it was tested, in short; the full record is docs/archive/VALIDATION.md
 ```
 
 ## Data sources
 
 [BTS Airline On-Time Performance](https://transtats.bts.gov/DatabaseInfo.asp?QO_VQ=EFD) · [BTS DB1B Origin and Destination Survey](https://transtats.bts.gov/DatabaseInfo.asp?QO_VQ=EFI) · [Iowa Environmental Mesonet ASOS](https://mesonet.agron.iastate.edu/request/download.phtml). All public. No company data is used anywhere in this project.
 
-Author: [Dimitris Bechrakis](https://github.com/dbechrakis) · [MIT License](LICENSE)
+Author: [Dimitris Bechrakis](https://github.com/dbechrakis) · [MIT License](../../LICENSE)

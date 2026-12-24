@@ -101,7 +101,7 @@ def test_a_window_is_read_once(tmp_path, monkeypatch):
 def test_part_7g_quotes_the_numbers_in_the_results_file_and_reproduces_the_frozen_file():
     d = json.loads((ROOT / "results" / "v6_season_dev.json").read_text(encoding="utf-8"))
     a = v6.load_season()
-    text = (ROOT / "VALIDATION.md").read_text(encoding="utf-8")
+    text = (ROOT / "docs" / "archive" / "VALIDATION.md").read_text(encoding="utf-8")
     part = text[text.index("### 7G."):]
     assert d["months"] == 70 and d["fit"]["mu"] == pytest.approx(a["grand_mean_log_ratio"], abs=1e-6)
     assert all(d["fit"]["effects"][m] == pytest.approx(a["effects_log"][m], abs=1e-6) for m in a["effects_log"])

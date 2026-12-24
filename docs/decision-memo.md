@@ -1,53 +1,41 @@
 # Decision memo: missed-connection protection
 
-**To:** Head of ancillaries, generic online travel agency · **From:** Dimitris Bechrakis · **Date:** 8 November 2026 (second edition below, 12 November 2026)
-**Evidence:** public US data only (BTS, DB1B, GSA). Full method and validation: [`VALIDATION.md`](../VALIDATION.md).
+**To:** Head of ancillaries, generic online travel agency · **From:** Dimitris Bechrakis · **Evidence:** public US data only
 
-## The decision
-
-Should we sell protection against missed connections, at what price, and where should we refuse to sell it?
+Should we sell protection against missed connections, at what price, and where should we refuse?
 
 ## Recommendation
 
-1. **Do not sell blanket protection on single-airline tickets.** On one ticket the airline already rebooks a missed connection for free. For overnight disruptions it causes itself, it also pays the hotel; this is a commitment on the US DOT dashboard. BTS delay causes put **27.5%** of missed connections on the airline directly, and **31.9%** more on late-arriving aircraft. A cover that pays regardless sells passengers something they partly already have.
-2. **If we sell, price per connection, never one flat price.** Prices fixed before the test ran a **60.5%** loss ratio against a 65% target, on 37.1 million connections the model had never seen (January to August 2026). One flat price was fine only if buyers ignore risk (68.2%). If the riskiest connections buy more, it runs **117%**: we would pay out more than we collect.
-3. **Refuse where the price would be too large a share of the fare.** Tight connections cost about eight times as much to protect. At a 5% price cap, Denver, Charlotte, Dallas and Chicago cannot price most connections under 75 to 105 minutes. There we should warn the traveller or show a longer connection instead of selling.
-4. **The product worth building is the gap cover.** It pays the official hotel-and-meals rate for the hub and month, only when the night is not the airline's fault (weather, air traffic control). That gap is **40.6% to 72.5%** of missed connections, and 80.5% of the overnight ones under the strict reading. The average price is about **$35** per connection at overnight risk. **39%** of those connections can be priced within 5% of the fare.
+1. **Do not sell a cover that pays on every miss.** On one ticket the airline already rebooks for free, and it pays the hotel when the disruption is its fault. BTS codes put **27.5%** of misses on the airline and **31.9%** more on late-arriving aircraft.
+2. **Sell the gap instead.** Pay the official hotel-and-meals rate when a miss means a night away and the cause is weather or air traffic control. That gap is **40.6% to 72.5%** of missed connections. The average price is about **$35** per connection at overnight risk.
+3. **Price each connection separately.** Prices fixed before the test ran a **60.5%** loss ratio on 37.1 million unseen connections, against a 65% target. One flat price runs **117%** if risky connections buy more.
+4. **Refuse where the price is above 5% of the fare.** That leaves **39%** of the connections at overnight risk. For the rest, warn the traveller or show a longer connection.
+5. **Cap what we sell per hub and week.** Weather hits everyone at once, and no price removes that.
 
-## Second edition, 12 November 2026: what eight years changed
+## What it can cost us
 
-Six earlier years were loaded and tested under pre-registrations written first ([`VALIDATION.md`](../VALIDATION.md) Part 7). The recommendation above stands. Five things moved.
+| Record | Sold within the 5% cap |
+| --- | --- |
+| 2024 to 2026, 26 backtest months | **75%** loss ratio, 6 of 26 months above 100%, 28 of 114 weeks above 100%, worst week 248% |
+| The same with a price loading, 19 out-of-sample months | 77.8% down to 70.4% |
+| 2019 to 2023, 44 months, the pre-registered method | **60.6%** loss ratio, 1 of 44 months above 100% |
+| 2019 to 2023, three other ways of fitting the model | 68% to 71% |
 
-1. **The price was about right over the longer record only under the pre-registered arm, and a loading of the size of 1.16 is nearer to what the record asks for than the first reading said.** On 306 weeks the existing price needs 1.03 times itself at a 35% expense share under that arm and 1.10 to 1.13 times under the three other ways of fitting the model (`VALIDATION.md` 7J). The 2019 to 2023 backcast ran **0.96** of expected claims, and the sold cover ran **60.6%** against 65%, with 1 month of 44 above a 100% loss ratio. The 75% of 2024 to 2026 is not an outlier. Three of the four arms tried, which differ in how the model is fitted, ran 68% to 71% as sold with 41 to 43 bad weeks, and only the pre-registered arm that trains on the pandemic months ran 60.6% (`VALIDATION.md` 7I).
-2. **Price by season.** Claims run 27% above the model's expected claims in June and July and 28% below them in November, on average over the record. The five summers all ran 19% to 42% above expected, two of them above a 100% loss ratio as sold. A seasonal multiplier (1.27 in June and July, 0.72 in November) is frozen and tested on March to August 2027. It is the one repair that follows from the data. It would also raise summer prices by up to 27%, which the 5% cap will feel, and has no demand evidence.
-3. **The weeks are the risk, not the year.** 17% of weeks as sold ran above 100%, the worst at 248%. The annual capital term is 0.3% to 2.5% of premium and probably understated, because the bootstrap cannot carry a level across years. A weekly stop-loss at 100% costs 5.1% of premium as sold. Set an exposure cap per hub-week as before, and ask a reinsurer with `results/risk_weeks_2019_2026.csv`. Five hubs share part of their weather, so spreading volume helps a little (a five-hub week varies 0.67 times as much as one hub).
-4. **A trigger that settles tonight is a narrower cover.** FAA ground stops and hub weather pay a quarter to two fifths of what the BTS-coded gap pays and rarely pay the airline's own delays. Whether airlines moved their delay coding after the hotel commitments is **not settled** (the placebo failed), so a launched cover still needs its own check against a second source.
-5. **Stop selling on a bad forecast, if late buyers choose by it.** A forecast as issued one to three days ahead adds about 1% to 1.6% to the log loss and nothing at a week. If 20% of buyers book in the last three days and favour the connections the forecast likes least, the sold loss ratio is about 80%. A rule that stops selling where the forecast says the risk is 1.5 times the price brings it back to about 72%, at the cost of 6% of sales. It barely moves the count of bad weeks.
+- All of this is before commission, payment fees and handling.
+- A weekly stop-loss at 100% would cost about 5.1% of premium over the whole record, and 8.6% over the last 26 months.
+- Claims run 27% above expected in June and July and 28% below in November. A seasonal price is frozen and will be tested on March to August 2027.
 
-**Revised next step.** The experiment is unchanged, with three additions. Price the gap cover by season, with an exposure cap per hub-week and the stop-selling rule if a forecast feed is available. Do not launch the blanket cover. Read the seasonal price on March to August 2027.
+## What could make this wrong
 
-## What it costs us if we are wrong
+- **The minimum connection time.** We assume 45 minutes everywhere. If it is really 60, claims run **1.57 times** the price's assumption. Each airline's own minimum, from the booking system, fixes most of this.
+- **Demand.** Nobody has been offered this cover. Public data cannot say who buys or at what price.
+- **Late claims, coded by airlines.** The official delay cause is published about two months later, and airlines code their own delays. We need a provisional rule and a second source before launch.
+- **Slow learning.** Knowing the loss ratio to ±10% takes about 202 weeks, however many policies we sell.
 
-- **Weather risk is correlated and the model cannot see it coming.** Whole months came in from **0.84 to 1.37 times** the expected claims on data the model had not seen. No model choice removed this, and refitting the model eight times on resampled training data moved the pooled result by only about 0.01 (the weather, not the model, is the uncertainty).
-  - **As it would actually be sold, the cover loses money in bad months.** Over a 26-month backtest (each month priced by a model that had not seen it), selling only where the price fits the 5% cap ran a **75%** loss ratio against the 65% target, **6 of 26 months above 100%**, and **28 of 114 weeks above 100%**, worst week 248%. That is before commission, payment fees and handling.
-  - Across all overnight-risk connections the same backtest priced about right (68%, 1 month above 100%). The sold view is the one that counts, and it is worse because the cap selects connections the model under-prices.
-  - Exposure needs a cap per hub-week or reinsurance. A stop-loss on the weekly loss ratio would have cost at least **8.6%** of premium at a 100% attachment and **11.5%** at 90% on these weeks, before any loading.
-- **Selling only where it is cheap selects our own mistakes.** The connections the price cap lets through ran **9% worse** than average, because a low price partly reflects under-estimated risk. A loading on the price, refitted each month on earlier months only, moved the sold loss ratio from 77.8% to 70.4% over 19 out-of-sample months. Its frozen value, 1.16 (pre-registered as v4), was fitted on all the months, so it has no out-of-sample result yet. That is not enough to reach 65%, and it does not remove bad weeks: loaded or not, a hub-week can still pay out more than it earns, so the exposure cap below is still needed. It is being tested on September to November 2026 (a calm season, so a good result there says little about summer).
-- **Claims would be settled weeks late, on codes the airlines write.** The trigger needs the BTS cause code, published about two months after the month ends, and airlines code their own delays. They have a reason to code them as weather, because a delay they cause obliges them to pay the hotel. Both need a decision before launch: pay on a provisional rule and recover, or settle late, and check coding against a second source.
-- **We will not know the loss ratio quickly.** Weather and operations hit everyone in a week at once. Measuring the loss ratio to ±10% takes about 202 weeks as sold (94 for all overnight-risk connections), however many policies we sell, so the margin has to be set from the model and reinsurance, not learned from claims.
-
-## What we do not know, and how to find out
-
-- **The minimum connection time.** The model assumes 45 minutes at every airport. If the real minimum were 60, the prices would have paid out **1.57 times** what they assumed; at 35, 0.90 times. This matters more than anything else tested. The fix is in the model: told the gap above each airline's own minimum, the same model gives 1.11, 1.12 and 1.13 times across 35, 45 and 60 minutes. What an agency must still supply is each airline's real minimum, which public data does not have.
-- **Demand.** How many travellers buy, at what price, and whether the riskiest connections buy more. Public data cannot answer this.
-- **The test:** randomised price arms (0.8×, 1.0×, 1.25× the model price), a message test ("covers your hotel" against "covers a missed connection"), and a no-offer control as a guardrail on booking conversion.
-- **Sample size:** the price rises with risk, so how strongly risky connections self-select *beyond price* can only be measured from the price arms. At a 2% attach rate, telling apart a θ that differs by 0.5 needs about **51,000 travellers** shown the offer (about 2,500 to see the net tilt of buyers toward risk at the prices charged, which is not the same thing). Sizes for every assumption are in the [product brief](product-brief.md#7-the-experiment).
-- **Whether the gap cover's pricing holds.** This is already being tested: it was [pre-registered](../preregistrations/PREREGISTRATION_2026H2_V3.md) before September to December 2026 existed, and is judged on September to November. The first read is planned for when November is published, probably early February 2027, so it covers three months (decided on 8 November, before any of the data exists).
-
-## Self-transfers: tested, and not yet priced right
-
-Separate tickets are where an agency's customers have no airline protection at all. A pre-registered test on 3.2 million cross-airline connections in January to August 2026 found that a table built on 2024 and 2025 paid out **16% more** than it charged for (a 75% loss ratio), outside the band it was judged by. Risk is steep in the gap: a median price of $85 at 90 minutes against $19 over all gaps. Do not sell it at these prices. A pre-registered repair (refit on the newest published months, with a level correction chosen by rule) is frozen and will be read on September to November 2026, but on development data no level correction closed the gap, because claims data arrive about two months late and the level keeps rising. The repair to test is a loading on the price (1.16, pre-registered for December 2026 to February 2027, read in May 2027), plus the real minimum self-transfer time, which moves the result as much as the model does.
+**Separate tickets:** do not sell at today's prices. On 3.2 million connections in 2026 the claims came in **16% above** what the price expected. A repair is frozen and waiting for new data.
 
 ## Next step
 
-Approve a four-week pricing experiment on the gap cover at one hub where the gap is largest (Dallas, 21% of misses from weather, or Chicago, 20% from air traffic control). Price it on each airline's own minimum connection time, load the price for the selection effect, set a claims exposure cap per hub-week and pre-agree the stop rule. Do not launch the blanket cover.
+Approve a four-week pricing experiment on the gap cover at one hub: Dallas or Chicago, where the gap is largest. Use each airline's own minimum connection time, set the exposure cap and agree the stop rule first ([experiment plan](experiment-plan.md)).
+
+*The first read of the September to November 2026 test is planned for early February 2027. That was decided before any of the data exists. Full memo, with both dated editions: [archive](archive/decision-memo.md).*

@@ -103,7 +103,7 @@ def test_the_expectation_is_graded_by_the_tie_band_the_document_states():
 def test_part_7h_quotes_the_numbers_in_the_results_file_and_the_failure_is_graded():
     import json
     d = json.loads((ROOT / "results" / "schedule_features.json").read_text(encoding="utf-8"))
-    text = (ROOT / "VALIDATION.md").read_text(encoding="utf-8")
+    text = (ROOT / "docs" / "archive" / "VALIDATION.md").read_text(encoding="utf-8")
     part = text[text.index("### 7H."):]
     ll = d["log_loss"]
     for label, key, diff in (("Base (v1 feature set)", "base", None), ("Base, another random seed", "base_seed1", abs(ll["base"] - ll["base_seed1"])),
@@ -137,7 +137,7 @@ def test_the_seed_summary_pairs_the_gains_by_seed_and_compares_the_mean_gain_wit
 def test_part_7k_quotes_the_numbers_in_the_seed_results():
     import json
     d = json.loads((ROOT / "results" / "schedule_features_seeds.json").read_text(encoding="utf-8"))
-    text = (ROOT / "VALIDATION.md").read_text(encoding="utf-8")
+    text = (ROOT / "docs" / "archive" / "VALIDATION.md").read_text(encoding="utf-8")
     part = text[text.index("### 7K."):]
     for s in range(5):
         row = [l for l in part.splitlines() if l.startswith(f"| {s} | ")][0]

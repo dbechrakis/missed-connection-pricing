@@ -42,7 +42,7 @@ def test_product_brief_gap_cover_ranges_match_the_demo_file():
     from pathlib import Path
     root = Path(__file__).resolve().parents[1]
     d = json.loads(re.sub(r"^window\.PRICES_V3 = |;\s*$", "", (root / "site" / "prices_v3.js").read_text(encoding="utf-8")))
-    brief = (root / "docs" / "product-brief.md").read_text(encoding="utf-8")
+    brief = (root / "docs" / "archive" / "product-brief.md").read_text(encoding="utf-8")
     rng = lambda s, f: [f(c, v) for c in d["cells"] if c["slack"] == s for v in c["months"].values()]
     price = lambda c, v: c["p"] * v["cost"] / TARGET_LR
     lo, hi = rng(210, price), rng(45, price)

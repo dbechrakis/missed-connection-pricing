@@ -55,6 +55,6 @@ uvicorn mcp.api:app        # docs at http://127.0.0.1:8000/docs
 - **Flights are real, connections are modelled** from real route traffic. An agency's own bookings would replace that assumption.
 - **Claims cannot be paid on the night.** The official delay cause is published about two months later.
 
-**Go deeper:** [Full write-up](DETAILS.md) · [Product brief](docs/product-brief.md) · [Method](docs/method.md) · [Validation](VALIDATION.md) · [Pre-registrations](preregistrations/PREREGISTRATION_2026H2.md) · [Decision log](docs/decisions.md)
+**Go deeper:** [How it was tested](VALIDATION.md) · [Product brief](docs/product-brief.md) · [Method](docs/method.md) · [Locked predictions](preregistrations/PREREGISTRATION_2026H2.md) · [Archive with the long versions](docs/archive)
 
 Built by [Dimitris Bechrakis](https://github.com/dbechrakis) · MIT License · public data only, no company data

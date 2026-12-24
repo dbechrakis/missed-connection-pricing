@@ -159,7 +159,7 @@ def test_only_the_backcast_modules_name_the_historical_data():
 def test_part_7b_quotes_the_numbers_in_the_results_file():
     import json
     d = json.loads((ROOT / "results" / "backcast.json").read_text(encoding="utf-8"))
-    text = (ROOT / "VALIDATION.md").read_text(encoding="utf-8")
+    text = (ROOT / "docs" / "archive" / "VALIDATION.md").read_text(encoding="utf-8")
     part = text[text.index("### 7B."):text.index("### 7C.")] if "### 7C." in text else text[text.index("### 7B."):]
     g, a, lv, st = d["gap"], d["arm_B"], d["level"], d["self_transfer"]
     assert d["n_months"] == 44 and "**44 months**" in part and len(B.scored_months()) == 60
@@ -224,7 +224,7 @@ def test_part_7i_quotes_the_numbers_in_the_results_file_and_the_pre_registered_a
     import json
     d = json.loads((ROOT / "results" / "backcast_arms.json").read_text(encoding="utf-8"))
     bc = json.loads((ROOT / "results" / "backcast.json").read_text(encoding="utf-8"))
-    text = (ROOT / "VALIDATION.md").read_text(encoding="utf-8")
+    text = (ROOT / "docs" / "archive" / "VALIDATION.md").read_text(encoding="utf-8")
     part = text[text.index("### 7I."):]
     assert d["A"]["pooled_ratio_all"] == pytest.approx(bc["gap"]["pooled_ratio_all"]) and d["B"]["pooled_ratio_sold"] == pytest.approx(bc["arm_B"]["pooled_ratio_sold"])
     for arm in "ABCD":
@@ -235,5 +235,5 @@ def test_part_7i_quotes_the_numbers_in_the_results_file_and_the_pre_registered_a
         yr = [l for l in part.splitlines() if l.startswith(f"| {arm} | ") and "%" not in l][0]
         assert [c.strip() for c in yr.strip("|").split("|")][1:] == [f"{d[arm]['sold_over_all_by_year'][y]:.2f}" for y in ("2019", "2020", "2021", "2022", "2023")], yr
     assert d["C"]["pooled_ratio_sold"] > 1.0 > d["A"]["pooled_ratio_sold"] and all(d[a]["weeks_above_100_sold"] >= 41 for a in "BCD")
-    readme = (ROOT / "README.md").read_text(encoding="utf-8") + (ROOT / "DETAILS.md").read_text(encoding="utf-8")
+    readme = (ROOT / "README.md").read_text(encoding="utf-8") + (ROOT / "docs" / "archive" / "DETAILS.md").read_text(encoding="utf-8")
     assert "VALIDATION.md` 7I" in readme and "winner's curse looks like a young model's problem" not in readme

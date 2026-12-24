@@ -10,7 +10,7 @@ Historical statistics are computed on the FIT window only (2024), never on VALID
 For the rows that are *in* FIT, a statistic must not contain that row's own outcome, or the model
 would learn from its own labels and over-trust the feature on new data. So for FIT rows each
 route's statistic is computed leaving out that row's calendar month (leave-one-month-out).
-Rows after FIT use the full FIT history. See docs/decisions.md.
+Rows after FIT use the full FIT history. See docs/archive/decisions.md.
 
 Run:  python -m mcp.features            (from src/)
 """

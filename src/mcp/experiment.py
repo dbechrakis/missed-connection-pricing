@@ -1,4 +1,4 @@
-"""Sample-size and duration maths for the pricing experiment (docs/product-brief.md).
+"""Sample-size and duration maths for the pricing experiment (docs/archive/product-brief.md).
 
 The data cannot say how many travellers buy protection, how much they will pay, or how strongly the
 riskiest connections self-select. An experiment can. This module sizes it using the quantities we *did*

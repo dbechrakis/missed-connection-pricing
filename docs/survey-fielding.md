@@ -28,5 +28,5 @@ The plan is fixed in [`PREREGISTRATION_SURVEY.md`](../PREREGISTRATION_SURVEY.md)
 ## Analyse and publish
 
 10. **Run** `python -m mcp.survey analyse responses.csv` (from `src`; inside the project's Docker image if Windows blocks pandas). It prints one line and writes `results/survey_results.json`.
-11. **Publish whatever it says.** Add a new Part to `VALIDATION.md` with the numbers, update the README limits row on demand, and commit them together. A result that rules the cover out at 3% or 10% goes in as prominently as one that does not.
+11. **Publish whatever it says.** Add a new Part to `docs/archive/VALIDATION.md` with the numbers, a row to `VALIDATION.md`, and update the README line on demand, and commit them together. A result that rules the cover out at 3% or 10% goes in as prominently as one that does not.
 12. **Read it correctly.** A pass means only that the experiment is not ruled out. It does not show the cover would sell.

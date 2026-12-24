@@ -1,4 +1,4 @@
-"""Monthly recalibration and drift monitoring: the operating policy from docs/product-brief.md as runnable code.
+"""Monthly recalibration and drift monitoring: the operating policy from docs/archive/product-brief.md as runnable code.
 
 Each month, with the outcomes of the months that are known:
   1. price the new month with a calibrator built only from earlier months (optionally lagged for the booking lead),

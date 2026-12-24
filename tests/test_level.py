@@ -228,7 +228,7 @@ def test_the_orientation_results_exist_and_say_what_they_are():
 
 def test_part_7a_quotes_the_numbers_in_the_results_file():
     d = json.loads((ROOT / "results" / "level_dev.json").read_text())
-    text = (ROOT / "VALIDATION.md").read_text(encoding="utf-8")
+    text = (ROOT / "docs" / "archive" / "VALIDATION.md").read_text(encoding="utf-8")
     part = text[text.index("### 7A."):]
     rows = {"All, pooled": ("all_overnight_risk", "pooled_series"), "All, hub panel": ("all_overnight_risk", "hub_panel"),
             "Sold, pooled": ("sold_within_cap", "pooled_series"), "Sold, hub panel": ("sold_within_cap", "hub_panel")}

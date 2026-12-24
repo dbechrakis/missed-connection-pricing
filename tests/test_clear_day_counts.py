@@ -49,7 +49,7 @@ def test_the_summary_counts_clear_flights_by_airline_quarter_and_applies_the_gat
 
 def test_part_7m_quotes_the_numbers_in_the_counts_file():
     d = json.loads((ROOT / "results" / "clear_day_counts.json").read_text(encoding="utf-8"))
-    text = (ROOT / "VALIDATION.md").read_text(encoding="utf-8")
+    text = (ROOT / "docs" / "archive" / "VALIDATION.md").read_text(encoding="utf-8")
     part = text[text.index("### 7M."):]
     assert f"{d['cancelled_hub_to_hub_flights']:,}" in part and f"{d['clear_flights']:,}" in part and f"{100 * d['clear_share']:.1f}%" in part
     assert str(d["airline_quarters_with_enough_committing"]) in part and str(d["min_airline_quarters"]) in part

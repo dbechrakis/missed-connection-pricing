@@ -90,7 +90,7 @@ def test_api_health_hubs_and_model():
 
 
 def test_model_endpoint_reports_the_hashes_frozen_in_the_validation_document():
-    text = (ROOT / "VALIDATION.md").read_text(encoding="utf-8")
+    text = (ROOT / "docs" / "archive" / "VALIDATION.md").read_text(encoding="utf-8")
     m = client.get("/model").json()["artefact_sha256"]
     if m["v1"] is None:
         pytest.skip("model artefacts not present")

@@ -81,7 +81,7 @@ def test_part_7d_quotes_the_numbers_in_the_results_file():
     from pathlib import Path
     root = Path(__file__).resolve().parents[1]
     d = json.loads((root / "results" / "trigger.json").read_text(encoding="utf-8"))
-    text = (root / "VALIDATION.md").read_text(encoding="utf-8")
+    text = (root / "docs" / "archive" / "VALIDATION.md").read_text(encoding="utf-8")
     part = text[text.index("### 7D."):]
     labels = {"development_2024_2026": "2024 to August 2026 (32 months)", "backcast_2019_2023": "2019 to 2023, outside the pandemic (44 months)"}
     for key, label in labels.items():

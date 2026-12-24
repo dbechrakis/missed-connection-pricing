@@ -116,7 +116,7 @@ def test_the_windows_and_the_rule_are_the_ones_the_pre_registration_states():
 def test_part_7f_quotes_the_numbers_in_the_results_file():
     import json
     d = json.loads((ROOT / "results" / "forecast.json").read_text(encoding="utf-8"))
-    text = (ROOT / "VALIDATION.md").read_text(encoding="utf-8")
+    text = (ROOT / "docs" / "archive" / "VALIDATION.md").read_text(encoding="utf-8")
     part = text[text.index("### 7F."):]
     for lead in ("1", "2", "3", "5", "7"):
         lo, hi = d["gain_ci"][lead]

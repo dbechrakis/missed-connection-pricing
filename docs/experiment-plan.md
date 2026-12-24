@@ -1,6 +1,6 @@
 # The demand experiment: a plan fixed before it runs
 
-Demand for the gap cover is the one question public data cannot answer: nobody has bought it. This page fixes **how it will be measured and what each result will mean before a single traveller is shown an offer**, so the result cannot be bent afterwards. The design and sample sizes are in the [product brief](product-brief.md#7-the-experiment); this adds the analysis, the decision rule and the evidence that the analysis works.
+Demand for the gap cover is the one question public data cannot answer: nobody has bought it. This page fixes **how it will be measured and what each result will mean before a single traveller is shown an offer**, so the result cannot be bent afterwards. The design and sample sizes are in the [product brief](archive/product-brief.md#7-the-experiment); this adds the analysis, the decision rule and the evidence that the analysis works.
 
 ## Design in one paragraph
 
@@ -16,7 +16,7 @@ One row per traveller (`mcp.demand.analyse`): `shown`, `arm_price` (the multipli
 | --- | --- | --- |
 | Attach rate by price arm, with Wilson intervals | share of those shown who buy | Is demand at the model price above what the economics need? |
 | Price response | logit coefficient on log price (about the elasticity of the attach rate when attach is small) | Where the price can move |
-| Self-selection on visible risk (θ) | logit coefficient on log model risk, with log price shown in the model | Whether the riskiest connections buy more, beyond price. Only the price arms identify it, so it needs about twenty times the travellers of the net tilt ([brief](product-brief.md#7-the-experiment)) |
+| Self-selection on visible risk (θ) | logit coefficient on log model risk, with log price shown in the model | Whether the riskiest connections buy more, beyond price. Only the price arms identify it, so it needs about twenty times the travellers of the net tilt ([brief](archive/product-brief.md#7-the-experiment)) |
 | Net tilt toward risk | the same coefficient with only the price arm in the model (θ plus the price response, because the price rises with risk) | Who the buyers are at the prices charged; reported, not used to decide |
 | **Adverse selection on hidden risk** | realized ÷ expected claims among buyers over the same among everyone shown, weekly block bootstrap | Whether buyers know more than the model; this is what a loading cannot see |
 | Message effect | odds ratio of outcome-led against benefit-led wording, price fixed | Which wording to use |
@@ -46,7 +46,7 @@ The four thresholds are **arguments, not numbers this project chooses**: they co
 
 ## What each outcome means
 
-- **All four hold:** run the cover at the winning price arm at a capped volume, with an exposure limit per hub-week (`docs/agency-inputs.md`, row 7).
+- **All four hold:** run the cover at the winning price arm at a capped volume, with an exposure limit per hub-week (`docs/archive/agency-inputs.md`, row 7).
 - **Attach too low:** the cover is not worth running at the model price. Test the 0.8× arm only if its attach rate clears the bar with a margin that is still positive.
 - **Adverse selection too high:** the price must carry a loading for it, or the cover is not offered; this is the risk the project cannot see from public data.
 - **Guardrail fails:** the offer costs more in lost bookings than it earns. Stop.

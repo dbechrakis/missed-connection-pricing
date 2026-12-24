@@ -97,7 +97,7 @@ def test_part_7c_quotes_the_numbers_in_the_results_file():
     from pathlib import Path
     root = Path(__file__).resolve().parents[1]
     r = json.loads((root / "results" / "risk_v6.json").read_text(encoding="utf-8"))
-    text = (root / "VALIDATION.md").read_text(encoding="utf-8")
+    text = (root / "docs" / "archive" / "VALIDATION.md").read_text(encoding="utf-8")
     part = text[text.index("### 7C."):]
     a, s = r["all_overnight_risk"], r["sold_within_cap"]
     assert a["weeks"] == s["weeks"] == 306 and "**306 weeks**" in part
@@ -176,7 +176,7 @@ def test_part_7j_quotes_the_numbers_in_the_results_file():
     from pathlib import Path
     root = Path(__file__).resolve().parents[1]
     d = json.loads((root / "results" / "arm_sensitivity.json").read_text(encoding="utf-8"))
-    text = (root / "VALIDATION.md").read_text(encoding="utf-8")
+    text = (root / "docs" / "archive" / "VALIDATION.md").read_text(encoding="utf-8")
     part = text[text.index("### 7J."):]
     for arm in "ABCD":
         x = d[arm]
@@ -251,7 +251,7 @@ def test_part_7n_quotes_the_numbers_in_the_hedge_file():
     from pathlib import Path
     root = Path(__file__).resolve().parents[1]
     d = json.loads((root / "results" / "trigger_hedge.json").read_text(encoding="utf-8"))
-    text = (root / "VALIDATION.md").read_text(encoding="utf-8")
+    text = (root / "docs" / "archive" / "VALIDATION.md").read_text(encoding="utf-8")
     part = text[text.index("### 7N."):]
     f = d["fit"]
     assert f"The hedge ratio is {f['h']:.2f} and the cost is {100 * f['cost_per_premium']:.1f}% of premium" in part and f"({f['weeks_fit']} weeks" in part

@@ -148,7 +148,7 @@ def test_run_on_planted_panels_gives_the_contract_the_grader_reads():
 def test_part_7e_quotes_the_numbers_in_the_results_file():
     import json
     d = json.loads((ROOT / "results" / "coding_audit.json").read_text(encoding="utf-8"))
-    text = (ROOT / "VALIDATION.md").read_text(encoding="utf-8")
+    text = (ROOT / "docs" / "archive" / "VALIDATION.md").read_text(encoding="utf-8")
     part = text[text.index("### 7E."):]
     sign = lambda x: f"{x:+.1f}".replace("-", "−")
     for label, block in (("Placebo, break 1 September 2019", d["placebo"]), ("Break 1 September 2022", d["primary"]),
@@ -192,7 +192,7 @@ def test_part_7l_quotes_the_numbers_in_the_placebo_distribution_file():
     import json
     d = json.loads((ROOT / "results" / "coding_placebo_distribution.json").read_text(encoding="utf-8"))
     real = json.loads((ROOT / "results" / "coding_audit.json").read_text(encoding="utf-8"))["primary"]
-    text = (ROOT / "VALIDATION.md").read_text(encoding="utf-8")
+    text = (ROOT / "docs" / "archive" / "VALIDATION.md").read_text(encoding="utf-8")
     part = text[text.index("### 7L."):]
     for key, name in (("Y1", "Y1, cancellations"), ("Y2", "Y2, long delays")):
         x, r = d["distribution"][key], d["real_in_distribution"][key]

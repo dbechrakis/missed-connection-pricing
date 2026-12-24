@@ -117,4 +117,4 @@ print({LAB[m]: {k: round(h[m][k], 5) for k in ("brier", "log_loss", "ece")} for 
 # - It has no seasonal term that helps: v2's month term and a frozen calibrator priced 2026 17% too high.
 # - It treats hubs unequally well (Chicago too cheap, Charlotte and Dallas too dear).
 # - Its level is only as current as its last calibration, which is why the operating policy re-fits it monthly.
-# `docs/decisions.md` and `VALIDATION.md` carry the full account.
+# `docs/archive/decisions.md` and `VALIDATION.md` carry the full account.

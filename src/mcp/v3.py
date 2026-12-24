@@ -1,6 +1,6 @@
 """v3: overnight gap cover on marketing-network connections, with sourced costs. Run with MCP_VARIANT=v3.
 
-What changed from v1/v2, and why (docs/decisions.md, VALIDATION.md Part 5):
+What changed from v1/v2, and why (docs/archive/decisions.md, VALIDATION.md Part 5):
   population  connections within the same MARKETING network (how tickets are sold), not the reporting airline
   product     PARAMETRIC OVERNIGHT GAP COVER: pays the GSA hotel + meals rate for the hub and month when a connection
               is missed, the next flight to the destination is the next day, and BTS does NOT code the inbound

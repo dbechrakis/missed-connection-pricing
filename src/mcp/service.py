@@ -5,7 +5,7 @@ which `mcp.demo` builds from the results files. There is deliberately no second 
 
 What it serves is the frozen v1 model's price table: month-free, validated on the 2026 holdout. It does not
 re-score a connection live; the table is passenger-weighted means over development connections. See
-docs/product-brief.md for the operating policy (monthly recalibration) and what is not covered.
+docs/archive/product-brief.md for the operating policy (monthly recalibration) and what is not covered.
 """
 from __future__ import annotations
 

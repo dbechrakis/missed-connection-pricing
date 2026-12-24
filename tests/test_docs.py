@@ -7,7 +7,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-README = (ROOT / "README.md").read_text(encoding="utf-8") + (ROOT / "DETAILS.md").read_text(encoding="utf-8")
+README = (ROOT / "README.md").read_text(encoding="utf-8") + (ROOT / "docs" / "archive" / "DETAILS.md").read_text(encoding="utf-8")
 
 
 def test_every_python_m_command_in_the_readme_is_a_real_runnable_module():
@@ -29,8 +29,11 @@ def test_cli_flags_used_in_the_readme_exist():
 
 
 def test_scripts_and_files_the_readme_points_to_exist():
-    for rel in re.findall(r"\]\((?!http)([^)#]+)", README):
-        assert (ROOT / rel).exists(), rel
+    pages = [p for p in ROOT.rglob("*.md") if not {".git", ".venv", "node_modules", ".pytest_cache", "data"} & set(p.relative_to(ROOT).parts)]
+    assert len(pages) > 30
+    for page in pages:                                           # every page, each link read from the folder the page is in
+        for rel in re.findall(r"\]\((?!https?:|mailto:|#)([^)#\s]+)", page.read_text(encoding="utf-8")):
+            assert (page.parent / rel).exists(), f"{page.relative_to(ROOT)} links to {rel}"
     assert (ROOT / "scripts" / "download_data.sh").exists()
 
 
@@ -103,7 +106,7 @@ def test_pricing_config_hash_is_reproducible_on_any_operating_system():
     import hashlib
     h = hashlib.sha256((ROOT / "config" / "pricing.yaml").read_bytes().replace(b"\r\n", b"\n")).hexdigest()
     assert h == "75e1db9fda3e188955a0201ea9a29ae317c88deec5619395cfe2bfd89a9e8979"
-    assert h in (ROOT / "VALIDATION.md").read_text(encoding="utf-8")
+    assert h in (ROOT / "docs" / "archive" / "VALIDATION.md").read_text(encoding="utf-8")
     assert h in (ROOT / "preregistrations" / "PREREGISTRATION_2026H2.md").read_text(encoding="utf-8")
 
 
@@ -161,7 +164,7 @@ def test_v3_preregistration_numbers_match_the_development_results():
 
 
 def test_readme_and_validation_v3_numbers_match_the_results():
-    val = (ROOT / "VALIDATION.md").read_text(encoding="utf-8")
+    val = (ROOT / "docs" / "archive" / "VALIDATION.md").read_text(encoding="utf-8")
     c = json.loads((ROOT / "results" / "causes_v3.json").read_text())
     a, o = c["all_misses"], c["overnight_misses"]
     for needle in (f"{a['carrier']:.1%}", f"{a['late_aircraft']:.1%}", f"**{a['gap_broad']:.1%} to {a['gap_strict']:.1%}**"):
@@ -180,7 +183,7 @@ def test_readme_and_validation_v3_numbers_match_the_results():
 
 
 def test_decision_memo_numbers_match_the_results():
-    memo = (ROOT / "docs" / "decision-memo.md").read_text(encoding="utf-8")
+    memo = (ROOT / "docs" / "archive" / "decision-memo.md").read_text(encoding="utf-8")
     c = json.loads((ROOT / "results" / "causes_v3.json").read_text())
     a, o = c["all_misses"], c["overnight_misses"]
     for needle in (f"**{a['carrier']:.1%}**", f"**{a['late_aircraft']:.1%}**", f"**{a['gap_broad']:.1%} to {a['gap_strict']:.1%}**",
@@ -204,10 +207,10 @@ def test_audit_numbers_in_validation_memo_brief_readme_and_demo_match_the_result
     sold, every = roll["sold_within_cap"], roll["all_overnight_risk"]
     m = {k: v["all"]["realized_over_target"] for k, v in a["mct"].items()}
     bm = {k: v["all_buffer"]["realized_over_target"] for k, v in a["mct"].items()}
-    readme = (ROOT / "README.md").read_text(encoding="utf-8") + (ROOT / "DETAILS.md").read_text(encoding="utf-8")
-    val = (ROOT / "VALIDATION.md").read_text(encoding="utf-8")
-    memo = (ROOT / "docs" / "decision-memo.md").read_text(encoding="utf-8")
-    brief = (ROOT / "docs" / "product-brief.md").read_text(encoding="utf-8")
+    readme = (ROOT / "README.md").read_text(encoding="utf-8") + (ROOT / "docs" / "archive" / "DETAILS.md").read_text(encoding="utf-8")
+    val = (ROOT / "docs" / "archive" / "VALIDATION.md").read_text(encoding="utf-8")
+    memo = (ROOT / "docs" / "archive" / "decision-memo.md").read_text(encoding="utf-8")
+    brief = (ROOT / "docs" / "archive" / "product-brief.md").read_text(encoding="utf-8")
     n = roll["months"]
     # the sold view, from the 26-month backtest, is the one quoted everywhere
     for text in (readme, memo, brief):
@@ -239,7 +242,7 @@ def test_audit_numbers_in_validation_memo_brief_readme_and_demo_match_the_result
 
 
 def test_5h_5i_5j_numbers_match_the_results():
-    val = (ROOT / "VALIDATION.md").read_text(encoding="utf-8")
+    val = (ROOT / "docs" / "archive" / "VALIDATION.md").read_text(encoding="utf-8")
     comm = json.loads((ROOT / "results" / "commitments_v3.json").read_text())["unnamed_airlines_committed"]
     outb = json.loads((ROOT / "results" / "outbound_v3.json").read_text())
     cov = json.loads((ROOT / "results" / "coverage_v3.json").read_text())
@@ -258,7 +261,7 @@ def test_5h_5i_5j_numbers_match_the_results():
 
 def test_readme_limits_table_has_every_limit_with_a_status_and_the_counts_are_right():
     import re
-    text = (ROOT / "README.md").read_text(encoding="utf-8") + (ROOT / "DETAILS.md").read_text(encoding="utf-8")
+    text = (ROOT / "README.md").read_text(encoding="utf-8") + (ROOT / "docs" / "archive" / "DETAILS.md").read_text(encoding="utf-8")
     sec = text[text.index("## What this does **not** show"):text.index("## How it was validated")]
     rows = re.findall(r"^\| (\d+) \| (.+?) \| \*\*(Closed|Reduced|Open)\*\* \|", sec, flags=re.M)
     assert [int(r[0]) for r in rows] == list(range(1, 15))
@@ -275,7 +278,7 @@ def test_the_readme_and_the_write_up_quote_the_scoreboard_counts():
     documents = {14: "fourteen", 15: "fifteen", 16: "sixteen"}[len({e["document"] for e in rows})]
     forward = sum(1 for e in rows if e["status"] == "pending" and e["id"] != "C2")   # C2 is on published data and cannot be graded
     assert next(e for e in rows if e["id"] == "E6")["status"] == "pending"                   # so one of the forward entries is not a prediction
-    readme, details = (" ".join((ROOT / f).read_text(encoding="utf-8").split()) for f in ("README.md", "DETAILS.md"))
+    readme, details = (" ".join((ROOT / f).read_text(encoding="utf-8").split()) for f in ("README.md", "docs/archive/DETAILS.md"))
     none = {e["id"] for e in rows if re.search(r"no prediction", e["claim"], re.I)}         # reported either way, no pass rule
     assert none == {"E6", "B9", "B10", "K3", "K4"}
     open_text = f"{len(rows) - len(none)} predictions, each with a pass rule fixed before the result was read, and {len(none)} questions with no prediction"
@@ -291,19 +294,61 @@ def test_the_readme_and_the_write_up_quote_the_scoreboard_counts():
         assert "before its data existed" not in text
 
 
+def test_the_short_pages_quote_the_results_files():
+    """The memo, the brief and VALIDATION.md are short versions of the archive. Their numbers come from the results files too."""
+    load = lambda name: json.loads((ROOT / "results" / name).read_text(encoding="utf-8"))
+    memo, brief, val = (" ".join((ROOT / f).read_text(encoding="utf-8").split()) for f in ("docs/decision-memo.md", "docs/product-brief.md", "VALIDATION.md"))
+    causes, dev, roll = load("causes_v3.json")["all_misses"], load("v3_dev.json")["results"]["primary"], load("v3_rolling.json")
+    hold, back, arms, risk = load("holdout.json"), load("backcast.json"), load("backcast_arms.json"), load("risk_v6.json")["sold_within_cap"]
+    sold, every, load_ = roll["sold_within_cap"], roll["all_overnight_risk"], load("v3_loading.json")
+    mct, v5, eco = load("v3_audit.json")["mct"], load("v5_holdout.json")["primary"], load("economics_v3.json")
+    v1, flat = hold["overall"]["v1_iso"]["0"]["ratio"] * 65, hold["flat_pricing"]["flat_train"]["1"]["ratio"] * 65
+    others = sorted(arms[a]["sold_loss_ratio"] for a in "BCD")
+    for text in (memo, val):
+        for needle in (f"**{v1:.1f}%**", f"**{flat:.0f}%**", f"{hold['rows']['scored'] / 1e6:.1f} million", f"**{sold['pooled_loss_ratio']:.0%}**",
+                       f"{arms['A']['sold_loss_ratio']:.1%}", f"{others[0]:.0%} to {others[-1]:.0%}", f"{mct['60']['all']['realized_over_target']:.2f} times"):
+            assert needle in text, needle
+    for needle in (f"**{causes['carrier']:.1%}**", f"**{causes['late_aircraft']:.1%}**", f"**{causes['gap_broad']:.1%} to {causes['gap_strict']:.1%}**",
+                   f"**${dev['mean_price_overnight']:.0f}**", f"**{dev['offered_within_cap']['0.05']['share_of_overnight_offered']:.0%}**",
+                   f"{sold['months_loss_ratio_above_100']} of {roll['months']} months above 100%", f"{sold['weeks_above_100']} of {sold['weeks']} weeks above 100%",
+                   f"{load_['unloaded']['loss_ratio']:.1%} down to {load_['loaded']['loss_ratio']:.1%}", f"about {risk['stop_loss_at_current_price']['attach_100%']:.1%} of premium",
+                   f"{sold['stop_loss_cost_per_premium']['attach_100%']:.1%} over the last", f"about {sold['learning']['weeks']:.0f} weeks", f"**{v5['realized_over_target'] - 1:.0%} above**"):
+        assert needle in memo, needle
+    for needle in (f"{every['pooled_loss_ratio']:.0%} overall", f"**{back['gap']['pooled_ratio_all']:.2f}** of expected claims", f"**{v5['realized_over_target']:.2f}** of expected claims"):
+        assert needle in val, needle
+    n = {s: sum(1 for e in load("prereg_status.json")["expectations"] if e["status"] == s) for s in ("pass", "fail")}
+    assert f"{n['pass'] + n['fail']} predictions are graded: {n['pass']} passed and {n['fail']} failed" in val
+    assert f"${eco['price_per_policy']:.0f} a policy" in brief and f"about {sold['learning']['weeks']:.0f} weeks" in brief
+    demo = json.loads(re.sub(r"^window\.PRICES_V3 = |;\s*$", "", (ROOT / "site" / "prices_v3.js").read_text(encoding="utf-8")))
+    price = lambda s: [c["p"] * m["cost"] / 0.65 for c in demo["cells"] if c["slack"] == s for m in c["months"].values()]
+    assert f"${min(price(210)):.0f} to ${max(price(210)):.0f} for long connections, ${min(price(45)):.0f} to ${max(price(45)):.0f} for the tightest" in brief
+    sizes = load("experiment_design.json")
+    assert f"{sizes['two_prop_per_arm']['2%']['20%']:,} per group" in brief and f"{sizes['theta_beyond_price_travellers']['2%']['theta_diff=0.5']:,}" in brief
+
+
+def test_the_short_pages_stay_short_and_point_to_the_full_ones():
+    for rel, words, full in (("README.md", 700, "docs/archive"), ("VALIDATION.md", 800, "docs/archive/VALIDATION.md"),
+                             ("docs/decision-memo.md", 750, "archive/decision-memo.md"), ("docs/product-brief.md", 750, "archive/product-brief.md")):
+        text = (ROOT / rel).read_text(encoding="utf-8")
+        assert len(text.split()) < words and f"]({full})" in text, rel
+    index = (ROOT / "docs" / "archive" / "README.md").read_text(encoding="utf-8")
+    for page in (ROOT / "docs" / "archive").glob("*.md"):
+        assert page.name == "README.md" or f"]({page.name})" in index, page.name
+
+
 def test_market_evidence_note_says_what_was_not_found():
-    text = (ROOT / "docs" / "market-evidence.md").read_text(encoding="utf-8")
+    text = (ROOT / "docs" / "archive" / "market-evidence.md").read_text(encoding="utf-8")
     for needle in ("4% to 10% of trip cost", "about 25% of the ticket", "Not found.", "remains an assumption", "no number is quoted", "not a measurement"):
         assert needle in text, needle
     assert "Hopper" not in text                        # a figure from a page that could not be opened is not used
 
 
 def test_the_first_read_of_the_v3_test_is_fixed_in_advance_and_documented_in_the_same_way_everywhere():
-    for rel in ("docs/decisions.md", "docs/decision-memo.md", "VALIDATION.md"):
+    for rel in ("docs/archive/decisions.md", "docs/archive/decision-memo.md", "docs/archive/VALIDATION.md", "docs/decision-memo.md"):
         text = (ROOT / rel).read_text(encoding="utf-8")
         assert "before any of the data exists" in text and "November" in text, rel
-    assert "python -m mcp.holdout_v3 9 10 11" in (ROOT / "VALIDATION.md").read_text(encoding="utf-8")
-    assert "python -m mcp.holdout_v3 9 10 11" in (ROOT / "README.md").read_text(encoding="utf-8") + (ROOT / "DETAILS.md").read_text(encoding="utf-8")
+    assert "python -m mcp.holdout_v3 9 10 11" in (ROOT / "docs" / "archive" / "VALIDATION.md").read_text(encoding="utf-8")
+    assert "python -m mcp.holdout_v3 9 10 11" in (ROOT / "README.md").read_text(encoding="utf-8") + (ROOT / "docs" / "archive" / "DETAILS.md").read_text(encoding="utf-8")
 
 
 # ---- the v4 pre-registration ----------------------------------------------------------------------------------
