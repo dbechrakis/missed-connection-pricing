@@ -248,6 +248,21 @@ python -m mcp.monitor --month 2026-08                                           
 
 `/gap-quote` (hub, minutes, month, the airline's minimum connection time) returns the chance of an overnight miss not coded to the airline, the GSA payout, the price, the price with the pre-registered 1.16 loading, the share within the 5% cap, the decision and the caveats. `tests/test_service_gap.py` drives the demo page's own script through every hub, month, minimum and connection time and checks the API shows the same. `/quote` (the original cover) returns the chance of a miss, expected claim cost, price, the share of such connections that fit the price cap, a three-state decision (offer, offer selectively, do not offer), the model's validated loss ratio, the assumptions and the caveats. `/v2/quote-live` (hub, airline, connection minutes, next flight) prices the original cover by running the frozen v1 model for each request over 400 real connections from the table's cell, and `tests/test_live.py` checks it reproduces every cell of the table within stated tolerances. `/model` reports the SHA-256 of the frozen model files, which match the hashes in [`VALIDATION.md`](VALIDATION.md). The monthly job prices the month with a calibrator built only from earlier months, reports drift by hub and week, alerts when the claim-weighted ratio over the last three months leaves a band sized from the 2025 spread (a rule that replaced hand-picked single-month bands that fired in 5 of 8 months; it is slow on purpose and cannot see steady hub gaps of 12 to 16%, see [`VALIDATION.md`](VALIDATION.md) 4J), and only then adds the month to its state.
 
+## In production
+
+| | |
+|---|---|
+| Serving | FastAPI in a non-root, read-only container on Azure Container Apps, scaling from 0 to 1. Each request runs the frozen model |
+| Registry | MLflow on Databricks Free Edition, alias `@champion`. `/health` reports the model's hash |
+| Deployment | A `v*` tag fetches `@champion`, refuses a file whose hash differs, deploys through OIDC with no stored Azure key and ends with a live smoke test ([`release.yml`](.github/workflows/release.yml)) |
+| Cost | €0, inside the Container Apps free grant, with a budget alert |
+
+```bash
+curl "https://missed-connection-api.orangepond-baf85580.germanywestcentral.azurecontainerapps.io/gap-quote?hub=ORD&minutes=90&month=2026-12&mct=60"
+```
+
+This asks for the gap cover on a 90 minute connection at Chicago in December. It answers with a price of $40.08, or $46.49 with the safety margin now under test, for a night away that happens on 10.9% of such connections, and with the advice to offer it only on some of them. `/v2/quote-live` prices the older cover, which pays on every miss.
+
 ## Repository
 
 ```
