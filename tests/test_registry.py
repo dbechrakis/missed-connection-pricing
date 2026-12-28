@@ -41,6 +41,16 @@ def test_registering_the_same_file_twice_reuses_the_version(store):
     assert register_model.register(NAME)["version"] == register_model.register(NAME)["version"] == "1"
 
 
+def test_a_search_without_tags_as_in_unity_catalog_still_finds_the_version(store, monkeypatch):
+    from mlflow.entities.model_registry.model_version_search import ModelVersionSearch
+    register_model.register(NAME)
+    search = mlflow.MlflowClient.search_model_versions
+    monkeypatch.setattr(mlflow.MlflowClient, "search_model_versions", lambda self, *a, **k: [
+        ModelVersionSearch(name=v.name, version=v.version, creation_timestamp=v.creation_timestamp)
+        for v in search(self, *a, **k)])
+    assert register_model.register(NAME)["version"] == "1"
+
+
 def test_the_run_records_the_published_validation_and_the_training_window(store):
     register_model.register(NAME)
     run = mlflow.search_runs(search_all_experiments=True, output_format="list")[0]
