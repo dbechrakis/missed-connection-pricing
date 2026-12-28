@@ -80,7 +80,9 @@ def register(name: str, model: Path = MODEL) -> dict:
 
     digest = sha256(model)
     client = MlflowClient()
-    existing = [v for v in client.search_model_versions(f"name='{name}'") if v.tags.get("artifact_sha256") == digest]
+    # Unity Catalog's search returns versions without their tags, so each one is read again by its number
+    found = [client.get_model_version(name, v.version) for v in client.search_model_versions(f"name='{name}'")]
+    existing = [v for v in found if v.tags.get("artifact_sha256") == digest]
     if existing:
         version = max(existing, key=lambda v: int(v.version)).version
     else:
